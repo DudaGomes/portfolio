@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
 import { NotFoundContent } from "@/components/NotFoundContent/NotFoundContent";
 import { RootShell } from "@/components/RootShell/RootShell";
-import { en } from "@/content/en";
+import { notFoundMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: en.notFound.title };
+export const metadata = notFoundMetadata;
 
 export default function GlobalNotFound() {
   return (
