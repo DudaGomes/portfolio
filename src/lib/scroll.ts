@@ -13,3 +13,18 @@ export function activeSection(
   const reached = sections.filter(({ top }) => top <= line);
   return (reached.at(-1) ?? sections[0])?.id ?? "home";
 }
+
+/**
+ * How far, from 0 to 1, a section taller than the viewport has been scrolled through.
+ * `sectionTop` is measured from the top of the viewport.
+ */
+export function scrollProgress(
+  sectionTop: number,
+  sectionHeight: number,
+  viewportHeight: number,
+): number {
+  const distance = sectionHeight - viewportHeight;
+  if (distance <= 0) return 0;
+  // Math.max also turns the -0 of a section exactly at the top into 0
+  return Math.min(1, Math.max(0, -sectionTop / distance));
+}

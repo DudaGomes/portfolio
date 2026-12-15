@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SECTION_IDS } from "@/i18n/config";
-import { activeSection } from "@/lib/scroll";
+import { activeSection, scrollProgress } from "@/lib/scroll";
 
 const tops = [0, 900, 3000, 4200, 5400, 6600];
 const sections = SECTION_IDS.map((id, i) => ({ id, top: tops[i] }));
@@ -27,5 +27,18 @@ describe("activeSection", () => {
 
   it("is home when there are no sections", () => {
     expect(activeSection([], 0, VIEWPORT)).toBe("home");
+  });
+});
+
+describe("scrollProgress", () => {
+  it.each([
+    { top: 0, height: 2070, expected: 0 },
+    { top: -585, height: 2070, expected: 0.5 },
+    { top: -5000, height: 2070, expected: 1 },
+    { top: 300, height: 2070, expected: 0 },
+    { top: 0, height: 800, expected: 0 },
+    { top: -50, height: 800, expected: 0 },
+  ])("is $expected for a section $height tall with its top at $top", ({ top, height, expected }) => {
+    expect(scrollProgress(top, height, VIEWPORT)).toBe(expected);
   });
 });

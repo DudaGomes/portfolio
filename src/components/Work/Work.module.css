@@ -1,0 +1,111 @@
+.work {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: end;
+  padding: 120px 0 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.label,
+.cardLabel {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.label {
+  opacity: 0.6;
+}
+
+.title {
+  margin-top: 12px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(44px, 5vw, 76px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* only true while the screenshots scroll */
+.note {
+  display: none;
+  margin-top: 14px;
+  transform: rotate(-3deg);
+  color: var(--coral);
+  font-family: var(--font-hand), cursive;
+  font-size: 20px;
+}
+
+.intro {
+  justify-self: end;
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.soon {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 90px 0 140px;
+}
+
+.card {
+  padding: 28px;
+  border: 1px dashed rgba(239, 231, 218, 0.25);
+  border-radius: 12px;
+}
+
+.cardLabel[data-tone="coral"] {
+  color: var(--coral);
+}
+
+.cardLabel[data-tone="mint"] {
+  color: var(--mint);
+}
+
+.card h3 {
+  margin: 8px 0;
+  font-size: 22px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* pinned showcase: keep the query in sync with SHOWCASE_QUERY */
+@media (min-width: 901px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .note {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 900px) {
+  .head,
+  .soon {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    justify-self: start;
+  }
+}
+
+/* line the content up with the logo */
+@media (max-width: 680px) {
+  .work {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}

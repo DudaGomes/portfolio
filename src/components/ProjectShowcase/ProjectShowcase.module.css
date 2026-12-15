@@ -1,0 +1,246 @@
+/* static by default; the pinned showcase is the media query further down */
+.project {
+  border-bottom: 1px solid var(--line);
+}
+
+.pinned {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  padding: 60px 0;
+}
+
+/* long words must not widen the columns */
+.pinned > div {
+  min-width: 0;
+}
+
+.counter {
+  color: var(--coral);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.name {
+  margin: 10px 0 6px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(36px, 3.6vw, 54px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.kind {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.story {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.story > div {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.story dt {
+  padding-top: 4px;
+  color: var(--mint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.result {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--coral);
+  background: rgba(255, 122, 89, 0.07);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.resultLabel {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--coral);
+  font-family: var(--font-hand), cursive;
+  font-size: 17px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  list-style: none;
+}
+
+.tags li {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.visit {
+  display: inline-block;
+  margin-top: 22px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--coral);
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.browser {
+  overflow: hidden;
+  border: 1px solid rgba(239, 231, 218, 0.14);
+  border-radius: 12px;
+  background: #0f1530;
+  box-shadow:
+    0 30px 80px rgba(5, 9, 25, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(239, 231, 218, 0.08);
+  background: #141b38;
+}
+
+.bar i {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #2c3558;
+}
+
+.url {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  max-width: 360px;
+  height: 22px;
+  margin-left: 14px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #0f1530;
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #fff;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.hint {
+  display: none;
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+@media (min-width: 901px) {
+  .pinned {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 56px;
+  }
+}
+
+/* narrow columns: labels go above their text, which then uses the full width */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .pinned {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+
+  .story > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    font-size: 14px;
+  }
+
+  .result {
+    font-size: 14px;
+  }
+}
+
+/* pinned showcase: keep the query in sync with SHOWCASE_QUERY */
+@media (min-width: 901px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .project {
+    height: 230vh;
+  }
+
+  .pinned {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 0;
+  }
+
+  .screen {
+    height: min(62vh, 560px);
+    aspect-ratio: auto;
+  }
+
+  .screen img {
+    height: auto;
+    will-change: transform;
+  }
+
+  .hint {
+    display: block;
+  }
+}
+
+/* short screens: less spacing, centered in the space below the floating nav */
+@media (min-width: 901px) and (min-height: 640px) and (max-height: 800px) and (prefers-reduced-motion: no-preference) {
+  .pinned {
+    padding: 72px 0 8px;
+  }
+
+  .story {
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .result {
+    margin-top: 16px;
+    padding: 10px 14px;
+  }
+
+  .tags,
+  .visit {
+    margin-top: 16px;
+  }
+}
