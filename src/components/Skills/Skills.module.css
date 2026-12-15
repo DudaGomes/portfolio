@@ -1,0 +1,144 @@
+.skills {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 46px;
+}
+
+.intro {
+  justify-self: end;
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 18px;
+}
+
+.card {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.main {
+  grid-row: span 2;
+  border-color: rgba(255, 122, 89, 0.28);
+  background: linear-gradient(160deg, rgba(255, 122, 89, 0.09), rgba(255, 255, 255, 0.015) 55%);
+}
+
+.heading {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+
+.heading::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.heading[data-tone="coral"]::before {
+  background: var(--coral);
+}
+
+.heading[data-tone="mint"]::before {
+  background: var(--mint);
+}
+
+.heading[data-tone="mustard"]::before {
+  background: var(--mustard);
+}
+
+.list {
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 18px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.list b {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.list p,
+.body {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.body {
+  margin-top: 16px;
+}
+
+.note {
+  display: inline-block;
+  margin-top: 14px;
+  transform: rotate(-3deg);
+  color: var(--coral);
+  font-family: var(--font-hand), cursive;
+  font-size: 19px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.chips li {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 13.5px;
+}
+
+@media (max-width: 900px) {
+  .head,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    justify-self: start;
+  }
+
+  .main {
+    grid-row: auto;
+  }
+
+  .list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
