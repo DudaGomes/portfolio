@@ -95,6 +95,14 @@
   }
 }
 
+/* short and wide, like a phone in landscape: side by side, so the headline is on the first screen */
+@media (max-width: 860px) and (min-width: 600px) and (max-height: 500px) {
+  .hero {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 24px;
+  }
+}
+
 /* line the content up with the logo */
 @media (max-width: 680px) {
   .hero,

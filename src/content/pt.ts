@@ -34,7 +34,7 @@ export const pt: Dictionary = {
     strip: [
       "3 SITES DE CLIENTES NO AR",
       "AGENTES DE IA RODANDO 24/7",
-      "ENTREGANDO PARA CLIENTES DESDE 2019",
+      "ATENDENDO CLIENTES DESDE 2019",
     ],
     videoAlt: "Ilustração animada em que estou na minha mesa, escrevendo, lendo e programando.",
   },
@@ -178,7 +178,7 @@ export const pt: Dictionary = {
     label: "(03) — SOBRE",
     title: ["Eu vim do marketing.", "Agora eu escrevo o código."],
     paragraphs: [
-      "Sou engenheira de software, estudante de Ciência da Computação na UFPI e pesquisadora de iniciação científica (PIBIC/CNPq). Antes de programar para clientes, passei anos atrás da câmera, filmando e editando para eventos, obras, lojas e marcas de arquitetura de luxo como Florense, Liliacasa e Uniflex.",
+      "Sou engenheira de software, estudante de Ciência da Computação na UFPI e pesquisadora de iniciação científica (PIBIC/CNPq). Comecei atrás da câmera em 2019, filmando e editando para eventos, obras e lojas e, mais tarde, para marcas de luxo de arquitetura e móveis como Florense, Liliacasa e Uniflex.",
       "Por isso eu construo diferente. Não paro no \"funciona\". Pergunto se atrai clientes, se vende, se quem me contratou consegue tocar sem mim. Hoje desenvolvo agentes de IA e integrações entre sistemas na FlowIA e coloco no ar sites e apps para pequenos negócios.",
     ],
     photoAlt: "Apresentando minha pesquisa no SIUFPI 2026",
@@ -277,7 +277,7 @@ export const pt: Dictionary = {
     send: "Enviar e-mail",
     copy: "Copiar e-mail",
     copied: "Copiado ✓",
-    copyFailed: "Selecionado. Pressione ⌘C / Ctrl+C",
+    copyFailed: "Copie abaixo",
     socialLabel: "Redes sociais",
     creativeLead: "Também faço vídeos e conteúdo",
     creativeLink: "→ veja meu trabalho criativo",

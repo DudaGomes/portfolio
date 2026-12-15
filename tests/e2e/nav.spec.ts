@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { en } from "../../src/content/en";
 import { pt } from "../../src/content/pt";
 import { SECTION_IDS } from "../../src/i18n/config";
+import { settledTop } from "./helpers/scroll";
 
 test.skip(({ isMobile }) => isMobile, "desktop nav only");
 
@@ -21,25 +22,6 @@ function thumbOffset(page: Page) {
     if (!thumb || !link || thumb.width === 0) return Infinity;
     return Math.max(Math.abs(thumb.left - link.left), Math.abs(thumb.right - link.right));
   });
-}
-
-function sectionTop(page: Page, id: string) {
-  return page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
-}
-
-/** Waits until the page has scrolled to the section and stopped, then returns its top. */
-async function settledTop(page: Page, id: string) {
-  const limit = await page.evaluate(() => window.innerHeight * 0.35);
-  let previous = Infinity;
-  await expect
-    .poll(async () => {
-      const top = await sectionTop(page, id);
-      const settled = top < limit && top === previous;
-      previous = top;
-      return settled;
-    })
-    .toBe(true);
-  return previous;
 }
 
 declare global {

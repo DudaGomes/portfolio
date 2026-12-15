@@ -54,6 +54,13 @@ for (const { path, name } of [
   });
 }
 
+test("the link on the 404 page looks like a link", async ({ page }) => {
+  await page.goto("/does-not-exist");
+  const link = page.getByRole("link", { name: en.notFound.back });
+  await expect(link).toHaveCSS("color", "rgb(239, 231, 218)");
+  await expect(link).toHaveCSS("border-bottom", "1px solid rgb(255, 122, 89)");
+});
+
 test.describe("keyboard", () => {
   test.skip(
     ({ browserName, isMobile }) => browserName !== "chromium" || isMobile,

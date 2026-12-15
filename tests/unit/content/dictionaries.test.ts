@@ -66,6 +66,17 @@ describe("dictionaries", () => {
     expect(en.about.stats.map((stat) => stat.value)).toEqual(["3", "24/7", "2019"]);
   });
 
+  it("does not date software work from 2019, when the video work started", () => {
+    expect(en.hero.strip[2]).toBe("WORKING WITH CLIENTS SINCE 2019");
+    expect(pt.hero.strip[2]).toBe("ATENDENDO CLIENTES DESDE 2019");
+    expect(en.about.paragraphs[0]).toContain("I started behind the camera in 2019");
+    expect(pt.about.paragraphs[0]).toContain("Comecei atrás da câmera em 2019");
+  });
+
+  it("asks for no keyboard shortcut when a copy fails, since phones have none", () => {
+    for (const { contact } of [en, pt]) expect(contact.copyFailed).not.toMatch(/⌘|ctrl/i);
+  });
+
   it("hidden unconfirmed tags", () => {
     expect(projectTags("lojaviana")).toEqual(["Supabase", "AI agent", "WhatsApp", "SEO"]);
     expect(projectTags("bonamama")).toEqual(["Catalog", "WhatsApp", "Branding"]);

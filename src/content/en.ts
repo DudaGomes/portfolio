@@ -34,7 +34,7 @@ export const en: Dictionary = {
     strip: [
       "3 CLIENT SITES LIVE",
       "AI AGENTS RUNNING 24/7",
-      "SHIPPING FOR CLIENTS SINCE 2019",
+      "WORKING WITH CLIENTS SINCE 2019",
     ],
     videoAlt: "Animated illustration of me at my desk, writing, reading and coding.",
   },
@@ -178,7 +178,7 @@ export const en: Dictionary = {
     label: "(03) — ABOUT",
     title: ["I came from marketing.", "Now I write the code."],
     paragraphs: [
-      "I'm a software engineer, Computer Science student at UFPI and undergraduate researcher (PIBIC/CNPq). Before writing code for clients, I spent years behind the camera: filming and editing for events, construction sites, stores and luxury architecture brands like Florense, Liliacasa and Uniflex.",
+      "I'm a software engineer, Computer Science student at UFPI and undergraduate researcher (PIBIC/CNPq). I started behind the camera in 2019, filming and editing for events, construction sites and stores, and later for luxury architecture and furniture brands like Florense, Liliacasa and Uniflex.",
       "That's why I build differently. I don't stop at \"it works\". I ask whether it brings customers, whether it sells, whether the client can run it without me. Today I build AI agents and system integrations at FlowIA and ship websites and apps for small businesses.",
     ],
     photoAlt: "Presenting my research at SIUFPI 2026",
@@ -277,7 +277,7 @@ export const en: Dictionary = {
     send: "Send email",
     copy: "Copy email",
     copied: "Copied ✓",
-    copyFailed: "Selected. Press ⌘C / Ctrl+C",
+    copyFailed: "Copy it below",
     socialLabel: "Social",
     creativeLead: "I also make videos and content",
     creativeLink: "→ see my creative work",

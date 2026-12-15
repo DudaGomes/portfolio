@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { CopyEmailButton } from "@/components/CopyEmailButton/CopyEmailButton";
 import { EmailLink } from "@/components/EmailLink/EmailLink";
 import { SITE } from "@/content/site";
@@ -90,9 +89,10 @@ export function Contact({ dict, locale }: { dict: Dictionary["contact"]; locale:
         ))}
       </ul>
 
-      <Link className={styles.creative} href={creativeHref(locale)}>
+      {/* a plain link: after a jump to a #section, the router ignores Back from a page it opened */}
+      <a className={styles.creative} href={creativeHref(locale)}>
         {dict.creativeLead} <span>{dict.creativeLink}</span>
-      </Link>
+      </a>
     </section>
   );
 }

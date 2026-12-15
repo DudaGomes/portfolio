@@ -23,12 +23,13 @@
   font-size: 15px;
 }
 
-/* the padding makes it easier to tap; the margin takes it back, so nothing moves */
+/* the padding makes it easier to tap; the margin takes it and the underline back, so nothing moves */
 .back a {
   display: inline-block;
-  margin: -4px 0;
+  margin: -4px 0 -5px;
   padding: 4px 0;
-  color: var(--muted);
+  border-bottom: 1px solid var(--coral);
+  color: var(--ink);
   text-decoration: none;
 }
 

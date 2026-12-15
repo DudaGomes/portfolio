@@ -121,3 +121,14 @@ for (const path of ["/", "/pt"]) {
     });
   }
 }
+
+for (const path of ["/", "/pt"]) {
+  test(`a phone in landscape opens on the headline of ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const title = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+    expect(title.y).toBeGreaterThanOrEqual(0);
+    expect(title.y + title.height).toBeLessThanOrEqual(390);
+  });
+}

@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { en } from "../../src/content/en";
 import { pt } from "../../src/content/pt";
 import { homeHref, SECTION_IDS } from "../../src/i18n/config";
+import { settledTop } from "./helpers/scroll";
 
 for (const { locale, path, dict } of [
   { locale: "en", path: "/creative", dict: en },
@@ -38,3 +39,36 @@ test("the contact section leads to the creative page", async ({ page }) => {
   await expect(page).toHaveURL(/\/creative$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Coming soon");
 });
+
+// a section link leaves a history entry that the router knows nothing about
+for (const { path, dict } of [
+  { path: "/", dict: en },
+  { path: "/pt", dict: pt },
+]) {
+  for (const from of ["nav", "hero"] as const) {
+    test(`Back from the creative page returns to the contact section of ${path} after using the ${from} link`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      const link =
+        from === "nav"
+          ? page
+              .getByRole("navigation", { name: dict.nav.sections })
+              .getByRole("link", { name: dict.nav.contact })
+          : page.getByRole("link", { name: dict.hero.ctaContact });
+      await link.click();
+      await settledTop(page, "contact");
+
+      await page.getByRole("link", { name: dict.contact.creativeLink }).click();
+      const heading = page.getByRole("heading", { level: 1 });
+      await expect(heading).toContainText(dict.creative.title[1]);
+
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(`${path}#contact$`));
+      await expect(page).toHaveTitle(dict.meta.title);
+      await expect(heading).toHaveAccessibleName(dict.hero.ariaLabel);
+      await settledTop(page, "contact");
+      await expect(page.locator("#contact")).toBeInViewport();
+    });
+  }
+}
