@@ -94,3 +94,12 @@
     gap: 8px;
   }
 }
+
+/* line the content up with the logo */
+@media (max-width: 680px) {
+  .hero,
+  .strip {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}

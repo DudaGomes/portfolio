@@ -25,7 +25,7 @@ if (!existsSync(projects)) {
   process.exit(1);
 }
 
-async function capture(browser, url, file) {
+async function capture(browser, slug, url, file) {
   const page = await browser.newPage({ viewport });
   try {
     const response = await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -39,9 +39,26 @@ async function capture(browser, url, file) {
       await page.waitForTimeout(300);
     }
     // Slow servers are still sending the lazy images at this point: give them up to a minute.
+    // Images outside the page width (the far end of a carousel) don't count: the browser may
+    // never request them, and the capture doesn't show them.
     await page
-      .waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 60_000 })
-      .catch(() => {});
+      .waitForFunction(
+        () =>
+          [...document.images].every((img) => {
+            const { left, right } = img.getBoundingClientRect();
+            const captured = img.getClientRects().length > 0 && right >= 0 && left <= window.innerWidth;
+            return img.complete || !captured;
+          }),
+        null,
+        { timeout: 60_000 },
+      )
+      .catch(() => {
+        throw new Error("images still loading after 60s");
+      });
+    const broken = await page.evaluate(() =>
+      [...document.images].filter((img) => img.currentSrc && img.naturalWidth === 0).map((img) => img.currentSrc),
+    );
+    if (broken.length > 0) console.warn(`${slug}: warning, images failed to load: ${broken.join(", ")}`);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(1000);
 
@@ -63,7 +80,7 @@ try {
   for (const [slug, url] of Object.entries(SITES)) {
     const file = path.join(tmp, `${slug}.jpg`);
     try {
-      const size = await capture(browser, url, file);
+      const size = await capture(browser, slug, url, file);
       copyFileSync(file, path.join(projects, `${slug}.jpg`));
       console.log(`${slug}: captured ${size}`);
     } catch (error) {

@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { HeroVideo } from "@/components/HeroVideo/HeroVideo";
 import { en } from "@/content/en";
 import shots from "@/content/shots.json";
+import { mockReducedMotion } from "../helpers/reducedMotion";
 
 const CHROME =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -101,17 +102,26 @@ describe("HeroVideo", () => {
   });
 
   it("shows only the poster under reduced motion", () => {
-    vi.mocked(window.matchMedia).mockImplementation(
-      (query) =>
-        ({
-          matches: query === "(prefers-reduced-motion: reduce)",
-          addEventListener: vi.fn(),
-          removeEventListener: vi.fn(),
-        }) as unknown as MediaQueryList,
-    );
+    mockReducedMotion(true);
     const { container } = render(hero);
     expect(screen.getByRole("img", { name: alt })).toBeInTheDocument();
     expect(container.querySelector("video")).toBeNull();
+  });
+
+  it("shows the poster again when reduced motion changes mid-visit", () => {
+    const setReducedMotion = mockReducedMotion(false);
+    const { container } = render(hero);
+    fireEvent.playing(container.querySelector("video")!);
+    expect(screen.getByRole("img", { name: alt })).toHaveStyle({ opacity: "0" });
+
+    setReducedMotion(true);
+    expect(container.querySelector("video")).toBeNull();
+    expect(screen.getByRole("img", { name: alt })).toHaveStyle({ opacity: "1" });
+
+    // A new video starts from scratch: the poster stays until it plays.
+    setReducedMotion(false);
+    expect(container.querySelector("video")).not.toBeNull();
+    expect(screen.getByRole("img", { name: alt })).toHaveStyle({ opacity: "1" });
   });
 
   it("never shows native controls", () => {

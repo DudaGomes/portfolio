@@ -61,6 +61,7 @@ export function HeroVideo({ alt, poster }: Props) {
     start();
     return () => {
       active = false;
+      setPlaying(false);
       document.removeEventListener("visibilitychange", retryWhenVisible);
     };
   }, [showVideo]);

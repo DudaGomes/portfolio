@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { RotatingWord } from "@/components/RotatingWord/RotatingWord";
 import { en } from "@/content/en";
 import { pt } from "@/content/pt";
+import { mockReducedMotion } from "../helpers/reducedMotion";
 
 const words = en.hero.words;
 
@@ -46,14 +47,7 @@ describe("RotatingWord", () => {
   });
 
   it("stays on the first word under reduced motion", () => {
-    vi.mocked(window.matchMedia).mockImplementation(
-      (query) =>
-        ({
-          matches: query === "(prefers-reduced-motion: reduce)",
-          addEventListener: vi.fn(),
-          removeEventListener: vi.fn(),
-        }) as unknown as MediaQueryList,
-    );
+    mockReducedMotion(true);
     const { container } = render(<RotatingWord words={words} />);
     advance(10_000);
     expect(visibleWord(container)).toBe(words[0]);
