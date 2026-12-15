@@ -1,15 +1,12 @@
 import Link from "next/link";
-
-// Temporary inline copy; Task 3 switches this to the dictionary.
-export const NOT_FOUND_TITLE = "This page doesn't exist.";
-export const NOT_FOUND_LINK = "Back home";
+import { en } from "@/content/en";
 
 export function NotFoundContent() {
   return (
     <main lang="en">
-      <h1>{NOT_FOUND_TITLE}</h1>
+      <h1>{en.notFound.title}</h1>
       <p>
-        <Link href="/">{NOT_FOUND_LINK}</Link>
+        <Link href="/">{en.notFound.back}</Link>
       </p>
     </main>
   );

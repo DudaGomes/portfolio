@@ -1,0 +1,294 @@
+import type { Dictionary } from "./types";
+
+const creativeBody =
+  "Filming, editing and content for brands since 2019. This page is being put together. Meanwhile, email me and I'll send my reel.";
+
+export const en: Dictionary = {
+  meta: {
+    title: "Duda Gomes — Software Engineer",
+    description:
+      "Sites, apps and AI agents that sell. Software engineer with a product and marketing mindset, based in Brazil, working remotely.",
+    creativeTitle: "Videos & content — Duda Gomes",
+    creativeDescription: creativeBody,
+  },
+  nav: {
+    home: "Home",
+    work: "Work",
+    skills: "Skills",
+    about: "About",
+    journey: "Journey",
+    contact: "Contact",
+    language: "Language",
+    sections: "Sections",
+  },
+  hero: {
+    eyebrow: "SOFTWARE ENGINEER — BRAZIL",
+    lead: "I build",
+    words: ["products", "websites", "apps", "AI agents", "stores"],
+    tail: "that sell.",
+    ariaLabel: "I build products, websites, apps, AI agents and stores that sell.",
+    note: "↳ and the videos that sell them!",
+    sub: "Sites, apps and AI agents for real businesses. Python, Django and Next.js, with a product and marketing mindset.",
+    ctaWork: "See the work ↓",
+    ctaContact: "Say hi →",
+    strip: [
+      "3 CLIENT SITES LIVE",
+      "AI AGENTS RUNNING 24/7",
+      "SHIPPING FOR CLIENTS SINCE 2019",
+    ],
+    videoAlt: "Animated illustration of me at my desk, writing, reading and coding.",
+  },
+  work: {
+    label: "(01) — SELECTED WORK",
+    title: ["Real clients.", "Live in production."],
+    note: "↳ scroll and the sites scroll with you",
+    intro:
+      "Every project here is online and paying its way for a real business. Not just how it looks: what changed for them after launch.",
+    resultLabel: "the result →",
+    visit: "Visit site ↗",
+    scrollHint: "↓ the page scrolls as you scroll",
+    projects: [
+      {
+        slug: "lojaviana",
+        name: "Loja Viana",
+        kind: "Retail catalog + AI sales agent on WhatsApp · 3 physical stores",
+        challengeLabel: "CHALLENGE",
+        challenge:
+          "A 40-year-old shoe and apparel retailer with three stores and no way to sell online.",
+        builtLabel: "WHAT I BUILT",
+        built:
+          "A full product catalog with categories, a shopping bag that sends the order straight to WhatsApp, a product database the team updates on their own, and an AI agent on WhatsApp that answers customers and closes the sale.",
+        result:
+          "They now serve customers who find them on Google, not just people walking by the store.",
+        tags: ["Supabase", "AI agent", "WhatsApp", "SEO"],
+        shotAlt: "Loja Viana website",
+      },
+      {
+        slug: "danielleosorio",
+        name: "Danielle Osorio",
+        kind: "Law firm website with its own publishing system",
+        challengeLabel: "CHALLENGE",
+        challenge:
+          "A tax and real estate law firm that needed authority online and a way to publish content without calling a developer.",
+        builtLabel: "WHAT I BUILT",
+        built:
+          "An institutional site with practice areas, FAQ and an article section the lawyer manages herself, plus WhatsApp and contact lead capture.",
+        result:
+          "She now publishes her own posts and articles, gaining visibility with every new piece.",
+        tags: ["Next.js", "Vercel", "CMS", "SEO"],
+        shotAlt: "Danielle Osorio website",
+      },
+      {
+        slug: "bonamama",
+        name: "Bona Mama",
+        kind: "Brand site for a food producer · B2B showcase",
+        challengeLabel: "CHALLENGE",
+        challenge:
+          "A peanut, garlic and dried fruit producer since 2005 that needed to look ready for big retail buyers.",
+        builtLabel: "WHAT I BUILT",
+        built:
+          "A brand site with a product catalog by category, the company story, testimonials and direct contact by WhatsApp and form.",
+        result:
+          "They now pitch to supermarket chains and wholesalers with a site that shows credibility and professionalism.",
+        tags: ["Catalog", "WhatsApp", "Branding"],
+        shotAlt: "Bona Mama website",
+      },
+    ],
+    soon: [
+      {
+        label: "IN PROGRESS",
+        title: "UniVendas",
+        body: "A web and mobile sales app I'm rebuilding from the ground up. It lands here soon.",
+        tone: "coral",
+      },
+      {
+        label: "AT WORK",
+        title: "AI agents at FlowIA",
+        body: "AI sales agents that answer customers 24/7, qualify leads and hand off to the team, connected to the CRM and tools each business already uses.",
+        tone: "mint",
+      },
+    ],
+  },
+  skills: {
+    label: "(02) — SKILLS",
+    title: ["Beyond code.", "I build what the market buys."],
+    intro:
+      "Writing code is half the job. The other half is knowing what to build, why someone would pay for it and how it reaches them.",
+    main: {
+      heading: "PRODUCT & STRATEGY",
+      items: [
+        {
+          name: "Product architecture",
+          desc: "Structuring features, data and flows so the product can grow without being rebuilt.",
+        },
+        {
+          name: "Market-driven development",
+          desc: "Starting from the customer and the business model, not from the tech.",
+        },
+        {
+          name: "Value proposition",
+          desc: "Turning what the product does into why someone pays for it.",
+        },
+        {
+          name: "Sales & conversion",
+          desc: "Funnels, WhatsApp flows and AI agents that move people from visit to purchase.",
+        },
+        {
+          name: "Development strategy",
+          desc: "MVP scoping, priorities and roadmap: ship what brings results first.",
+        },
+      ],
+      note: "↳ the part most devs skip",
+    },
+    cards: [
+      {
+        heading: "ENGINEERING",
+        tone: "mint",
+        chips: [
+          "Python",
+          "Django",
+          "Next.js",
+          "React",
+          "Supabase",
+          "PostgreSQL",
+          "Vercel",
+          "AI agents",
+          "API integrations",
+          "CRM",
+          "Git",
+        ],
+        body: "Full-stack web, AI agents in production and integrations between the systems a business already uses.",
+      },
+      {
+        heading: "CREATIVE & MARKETING",
+        tone: "mustard",
+        chips: [
+          "UI / web design",
+          "Video production",
+          "Editing",
+          "Brand content",
+          "Social media",
+          "Copywriting",
+        ],
+        body: "Seven years making content that sells, now applied to how products look and launch.",
+      },
+    ],
+  },
+  about: {
+    label: "(03) — ABOUT",
+    title: ["I came from marketing.", "Now I write the code."],
+    paragraphs: [
+      "I'm a software engineer, Computer Science student at UFPI and undergraduate researcher (PIBIC/CNPq). Before writing code for clients, I spent years behind the camera: filming and editing for events, construction sites, stores and luxury architecture brands like Florense, Liliacasa and Uniflex.",
+      "That's why I build differently. I don't stop at \"it works\". I ask whether it brings customers, whether it sells, whether the client can run it without me. Today I build AI agents and system integrations at FlowIA and ship websites and apps for small businesses.",
+    ],
+    photoAlt: "Presenting my research at SIUFPI 2026",
+    photoTag: "↑ presenting my research at SIUFPI 2026",
+    location: "TERESINA, BRAZIL · REMOTE WORLDWIDE",
+    stats: [
+      { value: "3", label: "client sites live" },
+      { value: "24/7", label: "AI agents in production" },
+      { value: "2019", label: "working with clients since" },
+    ],
+    notes: [
+      {
+        initials: "LV",
+        name: "Loja Viana",
+        text: "Catalog + AI agent that closes sales on WhatsApp.",
+        status: "live",
+        color: "#ff7a59",
+      },
+      {
+        initials: "DO",
+        name: "Danielle Osorio",
+        text: "A law firm that publishes its own articles.",
+        status: "live",
+        color: "#8fd3c7",
+      },
+      {
+        initials: "BM",
+        name: "Bona Mama",
+        text: "Ready to pitch to supermarket chains.",
+        status: "live",
+        color: "#f2d24a",
+      },
+      {
+        initials: "UV",
+        name: "UniVendas",
+        text: "Web + mobile app, rebuilding now.",
+        status: "soon",
+        color: "#3a4672",
+        dim: true,
+      },
+    ],
+  },
+  journey: {
+    label: "(04) — JOURNEY",
+    title: ["Two careers,", "one way of working."],
+    legend: { dev: "Engineering", cre: "Creative & marketing", edu: "Education" },
+    items: [
+      {
+        when: "MAR 2026 → NOW",
+        track: "dev",
+        current: true,
+        title: "Software Engineer · FlowIA",
+        body: "AI sales agents that answer customers 24/7, CRM setup and integrations between systems for client companies.",
+        chips: ["AI agents", "Integrations", "CRM", "Python"],
+      },
+      {
+        when: "2025 → NOW",
+        track: "dev",
+        title: "Freelance Web Developer",
+        body: "Websites, catalogs and landing pages for local businesses: Loja Viana, Danielle Osorio, Bona Mama. Design, build, launch.",
+        chips: ["Next.js", "Supabase", "Vercel", "UI design"],
+      },
+      {
+        when: "MAR 2025 → JUN 2026",
+        track: "cre",
+        title: "Marketing & Video · Florense, Liliacasa, Uniflex",
+        body: "Strategic video for luxury architecture and furniture brands: filming, editing and content for their marketing.",
+        chips: ["Video production", "Editing", "Brand content"],
+      },
+      {
+        when: "2024 → 2026",
+        track: "dev",
+        title: "Developer · Compex, UFPI Junior Enterprise",
+        body: "Built software solutions for client companies and worked on the ideation and marketing behind them, from the product concept to how it reaches customers.",
+        chips: ["Client projects", "Product ideation", "Marketing"],
+      },
+      {
+        when: "2023 → 2027",
+        track: "edu",
+        title: "B.Sc. Computer Science · UFPI",
+        body: "Federal University of Piauí, graduating in 2027. Undergraduate researcher (PIBIC/CNPq) on federated learning for drone IoT networks, presented at SIUFPI 2026. Team projects, including UniVendas.",
+        chips: ["Python", "Django", "Research", "Software engineering"],
+      },
+      {
+        when: "2019 → NOW",
+        track: "cre",
+        title: "Freelance Videomaker",
+        body: "Filming and editing for events, construction projects, stores and companies. Where I learned to think about what makes people buy.",
+        chips: ["Filming", "Editing", "Social content"],
+      },
+    ],
+  },
+  contact: {
+    title: ["Got a project in mind?", "Let's make it happen."],
+    sub: "Open to freelance projects, remote roles and partnerships. Send me a message and I'll get back to you.",
+    send: "Send email",
+    copy: "Copy email",
+    copied: "Copied ✓",
+    copyFailed: "Selected. Press ⌘C / Ctrl+C",
+    socialLabel: "Social",
+    creativeLead: "I also make videos and content",
+    creativeLink: "→ see my creative work",
+  },
+  footer: { builtWith: "Built by me with Next.js" },
+  creative: {
+    label: "CREATIVE",
+    title: ["Videos & content.", "Coming soon."],
+    body: creativeBody,
+    email: "Email me",
+    back: "← Back to the dev portfolio",
+  },
+  notFound: { title: "This page doesn't exist.", back: "Back home" },
+};
