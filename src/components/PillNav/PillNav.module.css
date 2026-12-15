@@ -38,7 +38,7 @@
 }
 
 /* stands in for the thumb until the page has been measured */
-.pill:not(:has(.thumb)) a[aria-current="location"] {
+.pill[data-measured="false"] a[aria-current="location"] {
   background: var(--ink);
 }
 
@@ -52,9 +52,6 @@
   width: 0;
   border-radius: 99px;
   background: var(--ink);
-  transition:
-    transform 0.45s cubic-bezier(0.6, 0, 0.2, 1),
-    width 0.45s cubic-bezier(0.6, 0, 0.2, 1);
 }
 
 .lang a {
@@ -88,8 +85,11 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .thumb {
-    transition: none;
+/* slides only once the page has loaded (see SmoothScroll), so it doesn't travel on arrival */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-scroll-behavior="smooth"]) .thumb {
+    transition:
+      transform 0.45s cubic-bezier(0.6, 0, 0.2, 1),
+      width 0.45s cubic-bezier(0.6, 0, 0.2, 1);
   }
 }

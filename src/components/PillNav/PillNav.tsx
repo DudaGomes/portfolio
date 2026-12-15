@@ -67,12 +67,12 @@ export function PillNav({
       const link = activeLink.current;
       if (!mounted || !link || !thumb.current) return;
       const { offsetLeft, offsetWidth } = link;
-      // the stylesheet keeps the thumb out of the layout until here, so it doesn't slide in on load
-      Object.assign(thumb.current.style, {
-        display: "block",
-        width: `${offsetWidth}px`,
-        transform: `translateX(${offsetLeft}px)`,
-      });
+      const { style } = thumb.current;
+      // the stylesheet hides the thumb until here, so its first placement never animates
+      style.display = "block";
+      style.width = `${offsetWidth}px`;
+      // a link hidden at this screen width has no position: shrink where the thumb already is
+      if (offsetWidth > 0) style.transform = `translateX(${offsetLeft}px)`;
     };
 
     placeThumb();
@@ -86,7 +86,11 @@ export function PillNav({
 
   return (
     <div className={styles.pillnav}>
-      <nav className={styles.pill} aria-label={labels.sections}>
+      <nav
+        className={styles.pill}
+        aria-label={labels.sections}
+        data-measured={measured !== null}
+      >
         {measured && <span ref={thumb} className={styles.thumb} data-thumb />}
         {SECTION_IDS.map((id) => {
           const current = onHome && id === active;

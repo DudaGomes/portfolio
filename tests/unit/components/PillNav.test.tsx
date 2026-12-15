@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { PillNav } from "@/components/PillNav/PillNav";
@@ -35,6 +35,13 @@ function sectionLink(name: string) {
 function scrollTo(id: (typeof SECTION_IDS)[number]) {
   vi.mocked(activeSection).mockReturnValue(id);
   fireEvent.scroll(window);
+}
+
+/** Lets the scroll spy, which works in animation frames, catch up. */
+async function nextFrame() {
+  await act(async () => {
+    await new Promise(requestAnimationFrame);
+  });
 }
 
 /** jsdom has no layout: give every section link a position and a width. */
@@ -77,8 +84,9 @@ describe("PillNav sections", () => {
   it.each<[Locale, typeof labels]>([
     ["en", en.nav],
     ["pt", pt.nav],
-  ])("links back to the %s home sections from the creative page", (locale, navLabels) => {
+  ])("links back to the %s home sections from the creative page", async (locale, navLabels) => {
     const { container } = renderNav({ page: "creative", locale, labels: navLabels });
+    await nextFrame();
     const links = sectionLinks(navLabels.sections);
     expect(links.map((a) => a.getAttribute("href"))).toEqual(
       SECTION_IDS.map((id) => homeHref(locale, id)),
@@ -87,9 +95,10 @@ describe("PillNav sections", () => {
     expect(container.querySelector("[data-thumb]")).toBeNull();
   });
 
-  it("does not run the scroll spy on the creative page", () => {
+  it("does not run the scroll spy on the creative page", async () => {
     renderNav({ page: "creative" });
     scrollTo("journey");
+    await nextFrame();
     expect(activeSection).not.toHaveBeenCalled();
   });
 });
@@ -107,6 +116,21 @@ describe("PillNav thumb", () => {
     Object.assign(layout, { left: 40, width: 55 });
     fireEvent(window, new Event("resize"));
     expect(thumb()).toHaveStyle({ width: "55px", transform: "translateX(40px)" });
+  });
+
+  it("shrinks in place when the active link is hidden", async () => {
+    const layout = { left: 40, width: 55 };
+    mockLinkLayout(layout);
+    const { container } = renderNav();
+    await nextFrame();
+
+    Object.assign(layout, { left: 0, width: 0 });
+    scrollTo("about");
+    await nextFrame();
+    expect(container.querySelector("[data-thumb]")).toHaveStyle({
+      width: "0px",
+      transform: "translateX(40px)",
+    });
   });
 });
 

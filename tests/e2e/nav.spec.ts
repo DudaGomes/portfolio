@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { en } from "../../src/content/en";
+import { pt } from "../../src/content/pt";
 import { SECTION_IDS } from "../../src/i18n/config";
 
 test.skip(({ isMobile }) => isMobile, "desktop nav only");
@@ -9,7 +10,7 @@ function sectionsNav(page: Page) {
 }
 
 function activeLink(page: Page) {
-  return sectionsNav(page).locator('[aria-current="location"]');
+  return page.locator('[aria-current="location"]');
 }
 
 /** How far the thumb's edges are from the active link's, in px. */
@@ -41,6 +42,53 @@ async function settledTop(page: Page, id: string) {
   return previous;
 }
 
+declare global {
+  interface Window {
+    motion: { scroll: number[]; thumb: number[] };
+  }
+}
+
+/** Records, frame by frame from the start of every page load, where the page and the thumb are. */
+async function recordMotion(page: Page) {
+  await page.addInitScript(() => {
+    window.motion = { scroll: [], thumb: [] };
+    const record = () => {
+      window.motion.scroll.push(window.scrollY);
+      const thumb = document.querySelector("[data-thumb]");
+      if (thumb) window.motion.thumb.push(thumb.getBoundingClientRect().left);
+      requestAnimationFrame(record);
+    };
+    requestAnimationFrame(record);
+  });
+}
+
+/** Recorded scroll positions strictly between where the page started and where it is now. */
+function animatedPositions(page: Page) {
+  return page.evaluate(() => {
+    const { scroll } = window.motion;
+    const [from, to] = [scroll[0], window.scrollY].sort((a, b) => a - b);
+    return scroll.filter((y) => y > from + 1 && y < to - 1);
+  });
+}
+
+/** The furthest the thumb has been from the link that is active now, in px. */
+function thumbTravel(page: Page) {
+  return page.evaluate(() => {
+    const link = document.querySelector('[aria-current="location"]')!.getBoundingClientRect();
+    return Math.max(...window.motion.thumb.map((left) => Math.abs(left - link.left)));
+  });
+}
+
+async function expectLandedDirectly(page: Page, id: "journey" | "contact", label: string) {
+  await settledTop(page, id);
+  await expect(activeLink(page)).toHaveText(label);
+  await page.waitForLoadState("load");
+  // long enough for an animation started at load to show up in the recording
+  await page.waitForTimeout(500);
+  expect(await animatedPositions(page)).toEqual([]);
+  expect(await thumbTravel(page)).toBeLessThan(1);
+}
+
 test("highlights the section being viewed", async ({ page }) => {
   await page.goto("/");
   for (const id of SECTION_IDS) {
@@ -69,6 +117,54 @@ test("deep link lands below nav", async ({ page }) => {
   await expect(activeLink(page)).toHaveText(en.nav.journey);
 });
 
+test("a fresh deep link lands without animation", async ({ page }) => {
+  await recordMotion(page);
+  await page.goto("/#journey");
+  await expectLandedDirectly(page, "journey", en.nav.journey);
+});
+
+test("the language switch lands without animation", async ({ page }) => {
+  await recordMotion(page);
+  await page.goto("/");
+  await page
+    .locator("#contact")
+    .evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+  await expect(activeLink(page)).toHaveText(en.nav.contact);
+  await page.getByRole("link", { name: "PT", exact: true }).click();
+  await expect(page).toHaveURL(/\/pt#contact$/);
+  await expectLandedDirectly(page, "contact", pt.nav.contact);
+});
+
+for (const { reducedMotion, animated } of [
+  { reducedMotion: "no-preference", animated: true },
+  { reducedMotion: "reduce", animated: false },
+] as const) {
+  test(`in-page jumps ${animated ? "animate" : "do not animate"} with reduced motion: ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await recordMotion(page);
+    await page.goto("/");
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-scroll-behavior", "smooth");
+    await expect(html).toHaveCSS("scroll-behavior", animated ? "smooth" : "auto");
+
+    const heroCta = page.getByRole("link", { name: en.hero.ctaWork });
+    const navLink = sectionsNav(page).getByRole("link", { name: en.nav.journey });
+    for (const { link, id } of [
+      { link: heroCta, id: "work" },
+      { link: navLink, id: "journey" },
+    ]) {
+      await page.evaluate(() => {
+        window.motion.scroll = [window.scrollY];
+      });
+      await link.click();
+      await settledTop(page, id);
+      expect((await animatedPositions(page)).length > 0).toBe(animated);
+    }
+  });
+}
+
 test("thumb follows the active link through font loading and resize", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
@@ -77,6 +173,19 @@ test("thumb follows the active link through font loading and resize", async ({ p
   // below 900px the links get smaller
   await page.setViewportSize({ width: 800, height: 900 });
   await expect.poll(() => thumbOffset(page)).toBeLessThan(1);
+});
+
+test("thumb shrinks away when the active link is hidden", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.goto("/");
+  await expect.poll(() => thumbOffset(page)).toBeLessThan(1);
+  await page
+    .locator("#about")
+    .evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+  await expect(activeLink(page)).toHaveText(en.nav.about);
+  await expect
+    .poll(() => page.locator("[data-thumb]").evaluate((el) => el.getBoundingClientRect().width))
+    .toBe(0);
 });
 
 test("language switch keeps section", async ({ page }) => {

@@ -28,8 +28,9 @@ section[id] {
   scroll-margin-top: 88px;
 }
 
+/* the attribute is set after load: see SmoothScroll */
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html[data-scroll-behavior="smooth"] {
     scroll-behavior: smooth;
   }
 }
