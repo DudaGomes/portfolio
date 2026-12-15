@@ -1,0 +1,27 @@
+{
+  "lojaviana": {
+    "src": "/work/lojaviana.webp",
+    "width": 1200,
+    "height": 4170
+  },
+  "danielleosorio": {
+    "src": "/work/danielleosorio.webp",
+    "width": 1200,
+    "height": 6704
+  },
+  "bonamama": {
+    "src": "/work/bonamama.webp",
+    "width": 1200,
+    "height": 3778
+  },
+  "about": {
+    "src": "/about/duda.webp",
+    "width": 720,
+    "height": 960
+  },
+  "poster": {
+    "src": "/hero/poster.webp",
+    "width": 1040,
+    "height": 586
+  }
+}
