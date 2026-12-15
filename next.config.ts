@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
     agentFeedback: false,
+    globalNotFound: true,
   },
 };
 
