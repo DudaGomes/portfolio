@@ -1,3 +1,5 @@
+import { CreativeComingSoon } from "@/components/CreativeComingSoon/CreativeComingSoon";
+
 export default function CreativePage() {
-  return <main>Coming soon</main>;
+  return <CreativeComingSoon locale="en" />;
 }

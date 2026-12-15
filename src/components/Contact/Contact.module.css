@@ -1,0 +1,93 @@
+/* the height lets the nav's scroll spy reach this section at the bottom of the page */
+.contact {
+  min-height: 70vh;
+  padding: 160px 40px 120px;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(44px, 6vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.title span {
+  color: rgba(239, 231, 218, 0.45);
+}
+
+.sub {
+  max-width: 560px;
+  margin: 26px auto 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.email {
+  margin-top: 16px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  opacity: 0.45;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 30px;
+  list-style: none;
+}
+
+.socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+}
+
+.creative {
+  display: inline-block;
+  margin-top: 70px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+/* wraps as a whole, so the arrow stays with its text */
+.creative span {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--coral);
+  font-family: var(--font-hand), cursive;
+  font-size: 19px;
+}
+
+.socials a:focus-visible,
+.creative:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* line the content up with the logo */
+@media (max-width: 680px) {
+  .contact {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}

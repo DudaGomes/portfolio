@@ -100,6 +100,26 @@ test("highlights the section being viewed", async ({ page }) => {
   }
 });
 
+// the taller the screen, the harder it is for the last section to reach the line
+for (const [width, height] of [
+  [1440, 1400],
+  [1080, 1920],
+  [390, 844],
+]) {
+  test(`contact is the active section at the bottom of a ${width}x${height} page`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() =>
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+    );
+    await expect(activeLink(page)).toHaveText(en.nav.contact);
+    // the bottom was reached: all of the footer shows, give or take a fraction of a pixel
+    await expect(page.getByRole("contentinfo")).toBeInViewport({ ratio: 0.98 });
+  });
+}
+
 test("clicking a section link goes to that section", async ({ page }) => {
   await page.goto("/");
   await sectionsNav(page).getByRole("link", { name: en.nav.journey }).click();
