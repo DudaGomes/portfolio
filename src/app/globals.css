@@ -1,0 +1,35 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1c2544;
+  --ink: #efe7da;
+  --coral: #ff7a59;
+  --mint: #8fd3c7;
+  --mustard: #f2d24a;
+  --muted: rgba(239, 231, 218, 0.65);
+  --line: rgba(239, 231, 218, 0.12);
+}
+
+/* clip, never hidden: hidden breaks position: sticky in the project showcase */
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+/* grain sits above everything, including the hero video */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
