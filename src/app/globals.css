@@ -23,6 +23,17 @@ body {
   overflow-x: clip;
 }
 
+/* anchors land below the floating nav */
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* grain sits above everything, including the hero video */
 body::after {
   content: "";

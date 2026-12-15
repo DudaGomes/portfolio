@@ -17,7 +17,8 @@ export function RootShell({
   children: ReactNode;
 }) {
   return (
-    <html lang={lang} className={fontVariables}>
+    // data-scroll-behavior: Next.js jumps, rather than smooth-scrolls, when changing pages
+    <html lang={lang} className={fontVariables} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

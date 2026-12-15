@@ -1,0 +1,95 @@
+.pillnav {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  gap: 10px;
+}
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  border: 1px solid rgba(239, 231, 218, 0.14);
+  border-radius: 99px;
+  background: rgba(20, 27, 56, 0.72);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(5, 9, 25, 0.35);
+}
+
+.pill a {
+  position: relative;
+  z-index: 1;
+  padding: 9px 16px;
+  border-radius: 99px;
+  color: rgba(239, 231, 218, 0.75);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.pill a[aria-current="location"] {
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* stands in for the thumb until the page has been measured */
+.pill:not(:has(.thumb)) a[aria-current="location"] {
+  background: var(--ink);
+}
+
+.thumb {
+  position: absolute;
+  z-index: 0;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  display: none;
+  width: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  transition:
+    transform 0.45s cubic-bezier(0.6, 0, 0.2, 1),
+    width 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.lang a {
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.lang a[aria-current="true"] {
+  background: rgba(239, 231, 218, 0.12);
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .pill a[data-section] {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .pill a[data-section="about"],
+  .pill a[data-section="journey"] {
+    display: none;
+  }
+}
+
+/* the logo, below the nav at the top of the page, is the way home */
+@media (max-width: 400px) {
+  .pill a[data-section="home"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+}
