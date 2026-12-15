@@ -6,12 +6,12 @@ Sites, apps and AI agents for real businesses.
 ## Stack
 
 - [Next.js](https://nextjs.org/) (App Router) + TypeScript
-- Bilingual: English (`/`) and Portuguese (`/pt`)
+- Bilingual content: English at `/`, Portuguese at `/pt` (behind a publish flag)
 - Deployed on [Vercel](https://vercel.com/)
 
 ## Run locally
 
-Needs Node 22.12 or newer.
+Needs Node 22.22.2 or newer in the 22 line, or Node 24.15 or newer.
 
 ```bash
 npm i
@@ -39,8 +39,23 @@ The e2e tests build the site and serve it on port 3100. They need the browsers o
 
 All copy lives in `src/content/en.ts` and `src/content/pt.ts`.
 
-To replace the hero animation, overwrite the two hero files in the local assets folder and run `npm run images`.
+To replace the hero animation, overwrite these two files in the local `assets/` folder, then run `npm run images`:
+
+- `hero-alpha.webm`: VP9 with transparency, for Chrome and Firefox
+- `hero-alpha-safari.mov`: HEVC with transparency, for Safari and every browser on iPhone and iPad
+
+`npm run images` needs [ffmpeg](https://ffmpeg.org/) built with libvpx.
+
 Project screenshots are regenerated locally with `npm run capture`.
+
+## Deploy
+
+Vercel's default settings for Next.js work as they are. The site needs to know its own address for link previews and the sitemap, so do one of these:
+
+- keep "Automatically expose System Environment Variables" on in the project settings, or
+- set `NEXT_PUBLIC_SITE_URL` to the full address, including `https://`, and redeploy.
+
+After the first deploy, check that the canonical link and `og:image` in the page source, and the links in `/sitemap.xml`, show the real address and not `localhost`.
 
 ## Publishing Portuguese
 
