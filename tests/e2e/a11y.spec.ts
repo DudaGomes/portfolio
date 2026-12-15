@@ -67,7 +67,10 @@ test.describe("keyboard", () => {
     "Safari only tabs to links if told to, and phones have no Tab key",
   );
 
-  /** The focused element, and whether it can be seen: on screen, uncovered and outlined. */
+  /**
+   * The focused element, its position among the links and buttons on display, and whether it can be
+   * seen: on screen, uncovered and outlined.
+   */
   function focused(page: Page) {
     return page.evaluate(() => {
       const el = document.activeElement;
@@ -75,7 +78,11 @@ test.describe("keyboard", () => {
       const { left, right, top, bottom } = el.getBoundingClientRect();
       const middle = (left + right) / 2;
       const { outlineStyle, outlineWidth } = getComputedStyle(el);
+      const stops = [...document.querySelectorAll("a, button")].filter(
+        (stop) => stop.getClientRects().length > 0,
+      );
       return {
+        index: stops.indexOf(el),
         href: el.getAttribute("href"),
         visible: [top + 2, (top + bottom) / 2, bottom - 2].every((y) =>
           el.contains(document.elementFromPoint(middle, y)),
@@ -89,7 +96,8 @@ test.describe("keyboard", () => {
     [1440, 900],
     [390, 844],
   ]) {
-    test(`every focused element can be seen at ${width}x${height}`, async ({ page }) => {
+    test(`focus moves one visible element at a time at ${width}x${height}`, async ({ page }) => {
+      test.slow();
       await page.setViewportSize({ width, height });
       await page.goto("/");
       const stops = await page
@@ -100,10 +108,11 @@ test.describe("keyboard", () => {
         for (let stop = 0; stop < stops; stop++) {
           // going back starts from the last element
           if (key === "Tab" || stop > 0) await page.keyboard.press(key);
+          const index = key === "Tab" ? stop : stops - 1 - stop;
           // the page may still be scrolling to it
           await expect
-            .poll(() => focused(page), `${key} ${stop}`)
-            .toMatchObject({ visible: true, outlined: true });
+            .poll(() => focused(page), { message: `${key} ${stop}`, timeout: 15_000 })
+            .toMatchObject({ index, visible: true, outlined: true });
         }
       }
     });
