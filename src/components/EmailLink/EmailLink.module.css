@@ -12,11 +12,6 @@
   text-decoration: none;
 }
 
-.button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
 .arrow {
   display: inline-flex;
   align-items: center;

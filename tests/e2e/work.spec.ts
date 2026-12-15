@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { en } from "../../src/content/en";
+import { pt } from "../../src/content/pt";
 
 function firstProject(page: Page) {
   const project = page.locator("#work article").first();
@@ -29,6 +30,20 @@ function translateY(page: Page) {
     const { transform } = getComputedStyle(img);
     return transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
   });
+}
+
+/** Proves that the script is moving the screenshot, so finding it still later on means something. */
+async function expectShowcaseRunning(page: Page) {
+  await scrollIntoProject(page, 400);
+  await waitForShot(page);
+  await expect.poll(() => translateY(page)).toBeLessThan(0);
+}
+
+/** Long enough for the script to react to a scroll, which it does on the next frame. */
+async function nextFrames(page: Page) {
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
 }
 
 test.describe("desktop", () => {
@@ -72,9 +87,7 @@ test.describe("desktop", () => {
 
   test("a phone in landscape gets the static layout", async ({ page }) => {
     await page.goto("/");
-    await scrollIntoProject(page, 400);
-    await waitForShot(page);
-    await expect.poll(() => translateY(page)).toBeLessThan(0);
+    await expectShowcaseRunning(page);
 
     // turning the showcase off also clears what it did
     await page.setViewportSize({ width: 932, height: 430 });
@@ -84,11 +97,15 @@ test.describe("desktop", () => {
   });
 
   test("reduced motion gets the static layout", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    await scrollIntoProject(page, 400);
+    await expectShowcaseRunning(page);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const { pinned, shot } = firstProject(page);
     await expect(pinned).not.toHaveCSS("position", "sticky");
+    await expect(shot).toHaveCSS("transform", "none");
+    await scrollIntoProject(page, 100);
+    await nextFrames(page);
     await expect(shot).toHaveCSS("transform", "none");
     await expect(page.getByText(en.work.note)).toBeHidden();
   });
@@ -104,7 +121,7 @@ test.describe("desktop", () => {
         await page.goto(path);
         await page.evaluate(() => document.fonts.ready);
         const navBottom = await page
-          .getByRole("navigation")
+          .getByRole("navigation", { name: (path === "/" ? en : pt).nav.sections })
           .evaluate((el) => el.getBoundingClientRect().bottom);
 
         const projects = page.locator("#work article");
@@ -132,15 +149,21 @@ test.describe("mobile", () => {
   test.skip(({ isMobile }) => !isMobile, "static layout on phones");
 
   test("screenshots are static and scroll hints are hidden", async ({ page }) => {
+    const phone = page.viewportSize()!;
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
-    await scrollIntoProject(page, 100);
-    await waitForShot(page);
+    await expectShowcaseRunning(page);
+
+    await page.setViewportSize(phone);
     const { project, shot } = firstProject(page);
     await expect(page.getByText(en.work.note)).toBeHidden();
     await expect(page.getByText(en.work.scrollHint)).toHaveCount(3);
     for (const hint of await page.getByText(en.work.scrollHint).all()) {
       await expect(hint).toBeHidden();
     }
+    await expect(shot).toHaveCSS("transform", "none");
+    await scrollIntoProject(page, 100);
+    await nextFrames(page);
     await expect(shot).toHaveCSS("transform", "none");
     const screens = await project.evaluate((el) => el.clientHeight / window.innerHeight);
     expect(screens).toBeLessThan(2);

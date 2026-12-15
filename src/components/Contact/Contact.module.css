@@ -34,10 +34,10 @@
 
 .email {
   margin-top: 16px;
+  color: rgba(239, 231, 218, 0.85);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   letter-spacing: 0.1em;
-  opacity: 0.45;
 }
 
 .socials {
@@ -76,12 +76,6 @@
   color: var(--coral);
   font-family: var(--font-hand), cursive;
   font-size: 19px;
-}
-
-.socials a:focus-visible,
-.creative:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
 }
 
 /* line the content up with the logo */

@@ -23,14 +23,13 @@
   font-size: 15px;
 }
 
+/* the padding makes it easier to tap; the margin takes it back, so nothing moves */
 .back a {
+  display: inline-block;
+  margin: -4px 0;
+  padding: 4px 0;
   color: var(--muted);
   text-decoration: none;
-}
-
-.back a:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
 }
 
 @media (max-width: 680px) {

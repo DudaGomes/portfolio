@@ -39,16 +39,13 @@
   line-height: 1.6;
 }
 
+/* the padding makes it easier to tap; the margins take it back, so nothing moves */
 .back {
-  margin-top: 30px;
+  margin: 26px 0 -4px;
+  padding: 4px 0;
   color: var(--muted);
   font-size: 15px;
   text-decoration: none;
-}
-
-.back:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
 }
 
 /* line the content up with the logo */

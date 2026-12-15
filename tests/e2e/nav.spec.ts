@@ -75,7 +75,10 @@ function animatedPositions(page: Page) {
 function thumbTravel(page: Page) {
   return page.evaluate(() => {
     const link = document.querySelector('[aria-current="location"]')!.getBoundingClientRect();
-    return Math.max(...window.motion.thumb.map((left) => Math.abs(left - link.left)));
+    const { thumb } = window.motion;
+    // the thumb never showed up: that is not the same as staying put
+    if (thumb.length === 0) return Infinity;
+    return Math.max(...thumb.map((left) => Math.abs(left - link.left)));
   });
 }
 

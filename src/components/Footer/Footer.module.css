@@ -6,11 +6,11 @@
   flex-wrap: wrap;
   gap: 8px 24px;
   justify-content: space-between;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(239, 231, 218, 0.06);
+  color: rgba(239, 231, 218, 0.6);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   letter-spacing: 0.1em;
-  opacity: 0.5;
 }
 
 /* line the content up with the logo */

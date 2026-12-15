@@ -137,16 +137,16 @@ describe("PillNav thumb", () => {
 describe("PillNav language switch", () => {
   it("is not rendered while only one language is published", () => {
     renderNav({ locales: ["en"] });
-    expect(screen.queryByRole("group", { name: labels.language })).toBeNull();
+    expect(screen.queryByRole("navigation", { name: labels.language })).toBeNull();
     expect(screen.queryByRole("link", { name: "EN" })).toBeNull();
     expect(screen.queryByRole("link", { name: "PT" })).toBeNull();
   });
 
   it("marks the current language", () => {
     renderNav();
-    const group = screen.getByRole("group", { name: labels.language });
-    expect(within(group).getByRole("link", { name: "EN" })).toHaveAttribute("aria-current", "true");
-    expect(within(group).getByRole("link", { name: "PT" })).not.toHaveAttribute("aria-current");
+    const languages = screen.getByRole("navigation", { name: labels.language });
+    expect(within(languages).getByRole("link", { name: "EN" })).toHaveAttribute("aria-current", "true");
+    expect(within(languages).getByRole("link", { name: "PT" })).not.toHaveAttribute("aria-current");
   });
 
   it("keeps the section being viewed when switching", async () => {

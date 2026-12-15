@@ -108,7 +108,7 @@ export function PillNav({
         })}
       </nav>
       {locales.length > 1 && (
-        <div className={`${styles.pill} ${styles.lang}`} role="group" aria-label={labels.language}>
+        <nav className={`${styles.pill} ${styles.lang}`} aria-label={labels.language}>
           {/* plain links: the language lives in the root layout, so switching needs a full load */}
           {locales.map((l) => (
             <a
@@ -119,7 +119,7 @@ export function PillNav({
               {l.toUpperCase()}
             </a>
           ))}
-        </div>
+        </nav>
       )}
     </div>
   );

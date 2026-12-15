@@ -23,9 +23,15 @@ body {
   overflow-x: clip;
 }
 
-/* anchors land below the floating nav */
-section[id] {
-  scroll-margin-top: 88px;
+/* anchors and keyboard focus land below the floating nav */
+html {
+  scroll-padding-top: 88px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 /* the attribute is set after load: see SmoothScroll */
