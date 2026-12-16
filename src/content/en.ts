@@ -40,7 +40,7 @@ export const en: Dictionary = {
   },
   work: {
     label: "(01) — SELECTED WORK",
-    title: ["Real clients.", "Live in production."],
+    title: ["From the problem", "to the live site."],
     note: "↳ scroll and the sites scroll with you",
     intro:
       "Every project here is online and paying its way for a real business. Not just how it looks: what changed for them after launch.",
