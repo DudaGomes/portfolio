@@ -10,13 +10,8 @@ export function Work({ dict }: { dict: Dictionary["work"] }) {
   const { resultLabel, visit, scrollHint } = dict;
   return (
     <section id="work" className={styles.work}>
-      <header className={styles.head}>
-        <div>
-          <h2 className={styles.label}>{dict.label}</h2>
-          <div className={styles.note}>{dict.note}</div>
-        </div>
-        <p className={styles.intro}>{dict.intro}</p>
-      </header>
+      {/* for screen readers: the projects open the section on their own */}
+      <h2 className={styles.heading}>{dict.heading}</h2>
 
       {dict.projects.map((project, index) => (
         <ProjectShowcase

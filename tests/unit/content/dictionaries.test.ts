@@ -73,6 +73,13 @@ describe("dictionaries", () => {
     expect(pt.about.paragraphs[0]).toContain("Comecei atrás da câmera em 2019");
   });
 
+  it("numbers the visible section labels in order", () => {
+    for (const { skills, about, journey } of [en, pt]) {
+      const numbers = [skills, about, journey].map(({ label }) => label.slice(0, 4));
+      expect(numbers).toEqual(["(01)", "(02)", "(03)"]);
+    }
+  });
+
   it("asks for no keyboard shortcut when a copy fails, since phones have none", () => {
     for (const { contact } of [en, pt]) expect(contact.copyFailed).not.toMatch(/⌘|ctrl/i);
   });

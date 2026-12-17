@@ -26,9 +26,7 @@ export type Dictionary = {
     videoAlt: string;
   };
   work: {
-    label: string;
-    note: string;
-    intro: string;
+    heading: string;
     resultLabel: string;
     visit: string;
     scrollHint: string;

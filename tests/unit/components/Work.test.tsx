@@ -23,7 +23,7 @@ describe("Work", () => {
     const { container } = render(<Work dict={dict} />);
     expect(container.querySelector("section#work")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
-      dict.label,
+      "Selected work",
     ]);
     const names = screen
       .getAllByRole("article")
@@ -73,11 +73,11 @@ describe("Work", () => {
     }
   });
 
-  it.each(["ProjectShowcase", "Work"])(
-    "%s styles switch layout on the same media query as the script",
-    (name) => {
-      const css = readFileSync(`src/components/${name}/${name}.module.css`, "utf8");
-      expect(css).toContain(`@media ${SHOWCASE_QUERY} {`);
-    },
-  );
+  it("switches the showcase layout on the same media query as the script", () => {
+    const css = readFileSync(
+      "src/components/ProjectShowcase/ProjectShowcase.module.css",
+      "utf8",
+    );
+    expect(css).toContain(`@media ${SHOWCASE_QUERY} {`);
+  });
 });

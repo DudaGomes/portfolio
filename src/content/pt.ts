@@ -39,10 +39,7 @@ export const pt: Dictionary = {
     videoAlt: "Ilustração animada em que estou na minha mesa, escrevendo, lendo e programando.",
   },
   work: {
-    label: "(01) — PROJETOS SELECIONADOS",
-    note: "↳ role a página e os sites rolam junto",
-    intro:
-      "Cada projeto aqui está no ar e dando retorno para um negócio de verdade. Não é só a aparência: é o que mudou para o cliente depois do lançamento.",
+    heading: "Projetos selecionados",
     resultLabel: "o resultado →",
     visit: "Visitar site ↗",
     scrollHint: "↓ a página rola junto com você",
@@ -109,7 +106,7 @@ export const pt: Dictionary = {
     ],
   },
   skills: {
-    label: "(02) — SKILLS",
+    label: "(01) — SKILLS",
     title: ["Além do código.", "Eu construo o que o mercado compra."],
     intro:
       "Escrever código é metade do trabalho. A outra metade é saber o que construir, por que alguém pagaria por isso e como chegar até essa pessoa.",
@@ -174,7 +171,7 @@ export const pt: Dictionary = {
     ],
   },
   about: {
-    label: "(03) — SOBRE",
+    label: "(02) — SOBRE",
     title: ["Eu vim do marketing.", "Agora eu escrevo o código."],
     paragraphs: [
       "Sou engenheira de software, estudante de Ciência da Computação na UFPI e pesquisadora de iniciação científica (PIBIC/CNPq). Comecei atrás da câmera em 2019, filmando e editando para eventos, obras e lojas e, mais tarde, para marcas de luxo de arquitetura e móveis como Florense, Liliacasa e Uniflex.",
@@ -221,7 +218,7 @@ export const pt: Dictionary = {
     ],
   },
   journey: {
-    label: "(04) — TRAJETÓRIA",
+    label: "(03) — TRAJETÓRIA",
     title: ["Duas carreiras,", "um só jeito de trabalhar."],
     legend: { dev: "Engenharia", cre: "Criativo e marketing", edu: "Formação" },
     items: [

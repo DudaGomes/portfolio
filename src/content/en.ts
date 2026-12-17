@@ -39,10 +39,7 @@ export const en: Dictionary = {
     videoAlt: "Animated illustration of me at my desk, writing, reading and coding.",
   },
   work: {
-    label: "(01) — SELECTED WORK",
-    note: "↳ scroll and the sites scroll with you",
-    intro:
-      "Every project here is online and paying its way for a real business. Not just how it looks: what changed for them after launch.",
+    heading: "Selected work",
     resultLabel: "the result →",
     visit: "Visit site ↗",
     scrollHint: "↓ the page scrolls as you scroll",
@@ -109,7 +106,7 @@ export const en: Dictionary = {
     ],
   },
   skills: {
-    label: "(02) — SKILLS",
+    label: "(01) — SKILLS",
     title: ["Beyond code.", "I build what the market buys."],
     intro:
       "Writing code is half the job. The other half is knowing what to build, why someone would pay for it and how it reaches them.",
@@ -174,7 +171,7 @@ export const en: Dictionary = {
     ],
   },
   about: {
-    label: "(03) — ABOUT",
+    label: "(02) — ABOUT",
     title: ["I came from marketing.", "Now I write the code."],
     paragraphs: [
       "I'm a software engineer, Computer Science student at UFPI and undergraduate researcher (PIBIC/CNPq). I started behind the camera in 2019, filming and editing for events, construction sites and stores, and later for luxury architecture and furniture brands like Florense, Liliacasa and Uniflex.",
@@ -221,7 +218,7 @@ export const en: Dictionary = {
     ],
   },
   journey: {
-    label: "(04) — JOURNEY",
+    label: "(03) — JOURNEY",
     title: ["Two careers,", "one way of working."],
     legend: { dev: "Engineering", cre: "Creative & marketing", edu: "Education" },
     items: [

@@ -107,7 +107,7 @@ test.describe("desktop", () => {
     await scrollIntoProject(page, 100);
     await nextFrames(page);
     await expect(shot).toHaveCSS("transform", "none");
-    await expect(page.getByText(en.work.note)).toBeHidden();
+    await expect(page.getByText(en.work.scrollHint).first()).toBeHidden();
   });
 
   for (const path of ["/", "/pt"]) {
@@ -156,7 +156,6 @@ test.describe("mobile", () => {
 
     await page.setViewportSize(phone);
     const { project, shot } = firstProject(page);
-    await expect(page.getByText(en.work.note)).toBeHidden();
     await expect(page.getByText(en.work.scrollHint)).toHaveCount(3);
     for (const hint of await page.getByText(en.work.scrollHint).all()) {
       await expect(hint).toBeHidden();
