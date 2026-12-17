@@ -22,6 +22,9 @@ describe("Work", () => {
   it("is the work section, with the projects in order", () => {
     const { container } = render(<Work dict={dict} />);
     expect(container.querySelector("section#work")).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      dict.label,
+    ]);
     const names = screen
       .getAllByRole("article")
       .map((article) => within(article).getByRole("heading", { level: 3 }).textContent);

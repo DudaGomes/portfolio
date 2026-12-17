@@ -40,7 +40,6 @@ export const pt: Dictionary = {
   },
   work: {
     label: "(01) — PROJETOS SELECIONADOS",
-    title: ["Do problema", "ao site no ar."],
     note: "↳ role a página e os sites rolam junto",
     intro:
       "Cada projeto aqui está no ar e dando retorno para um negócio de verdade. Não é só a aparência: é o que mudou para o cliente depois do lançamento.",

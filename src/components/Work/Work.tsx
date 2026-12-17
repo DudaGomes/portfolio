@@ -12,12 +12,7 @@ export function Work({ dict }: { dict: Dictionary["work"] }) {
     <section id="work" className={styles.work}>
       <header className={styles.head}>
         <div>
-          <div className={styles.label}>{dict.label}</div>
-          <h2 className={styles.title}>
-            {dict.title[0]}
-            <br />
-            {dict.title[1]}
-          </h2>
+          <h2 className={styles.label}>{dict.label}</h2>
           <div className={styles.note}>{dict.note}</div>
         </div>
         <p className={styles.intro}>{dict.intro}</p>

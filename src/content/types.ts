@@ -27,7 +27,6 @@ export type Dictionary = {
   };
   work: {
     label: string;
-    title: [string, string];
     note: string;
     intro: string;
     resultLabel: string;

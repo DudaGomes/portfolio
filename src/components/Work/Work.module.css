@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
-  align-items: end;
+  align-items: start;
   padding: 120px 0 40px;
   border-bottom: 1px solid var(--line);
 }
@@ -21,17 +21,8 @@
 }
 
 .label {
+  font-weight: 400;
   opacity: 0.6;
-}
-
-.title {
-  margin-top: 12px;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 900;
-  font-stretch: 62%;
-  font-size: clamp(44px, 5vw, 76px);
-  line-height: 0.9;
-  text-transform: uppercase;
 }
 
 /* only true while the screenshots scroll */
@@ -95,6 +86,10 @@
   .head,
   .soon {
     grid-template-columns: 1fr;
+  }
+
+  .head {
+    gap: 18px;
   }
 
   .intro {
