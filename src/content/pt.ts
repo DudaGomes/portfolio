@@ -33,13 +33,49 @@ export const pt: Dictionary = {
     ctaContact: "Manda um oi →",
     strip: [
       "3 SITES DE CLIENTES NO AR",
-      "AGENTES DE IA RODANDO 24/7",
+      "+30 CLIENTES ATIVOS NA FLOWIA",
       "ATENDENDO CLIENTES DESDE 2019",
     ],
     videoAlt: "Ilustração animada em que estou na minha mesa, escrevendo, lendo e programando.",
   },
   work: {
     heading: "Projetos selecionados",
+    flowia: {
+      label: "NA FLOWIA — MAR 2026 → HOJE",
+      title: "Crio agentes de IA para empresas que não dão conta das mensagens.",
+      body: "A FlowIA é uma plataforma que une agentes de IA e CRM, com agendamento, gestão de anúncios e integrações abertas. As empresas chegam até nós quando as mensagens se acumulam mais rápido do que a equipe consegue responder.",
+      steps: [
+        { name: "Converso com o cliente", desc: "Como a empresa vende e onde o atendimento trava." },
+        { name: "Crio o agente", desc: "O que ele fala, o que ele resolve e quando chama uma pessoa." },
+        { name: "Conecto tudo", desc: "CRM, agenda e as ferramentas que a empresa já usa." },
+        { name: "Testo", desc: "Conversas simuladas antes de ele falar com clientes." },
+      ],
+      stat: { value: "+30", label: "clientes ativos na plataforma" },
+      visit: "Conhecer a FlowIA ↗",
+      demo: {
+        name: "Agente de IA",
+        tag: "CONVERSA DE EXEMPLO",
+        note: "↳ são 22h47 e a equipe está dormindo",
+        customer: "Cliente",
+        agent: "Agente",
+        turns: [
+          { from: "customer", text: "Oi! Ainda dá para marcar uma limpeza dental esta semana?", done: [] },
+          {
+            from: "agent",
+            text: "Oi, Ana! Dá sim. Tenho quinta às 10h ou sexta às 15h30. Qual fica melhor para você?",
+            done: ["lead criado", "agenda consultada"],
+          },
+          { from: "customer", text: "Quinta!", done: [] },
+          {
+            from: "agent",
+            text: "Pronto! Quinta às 10h está reservada para você. Até lá!",
+            done: ["consulta marcada", "equipe avisada"],
+          },
+        ],
+        stages: ["NOVO", "EM CONVERSA", "AGENDADO"],
+        card: "Ana · limpeza",
+      },
+    },
     resultLabel: "o resultado →",
     visit: "Visitar site ↗",
     scrollHint: "↓ a página rola junto com você",
@@ -95,13 +131,6 @@ export const pt: Dictionary = {
         label: "EM ANDAMENTO",
         title: "UniVendas",
         body: "Um app de vendas para web e celular que estou refazendo do zero. Em breve ele aparece aqui.",
-        tone: "coral",
-      },
-      {
-        label: "NO TRABALHO",
-        title: "Agentes de IA na FlowIA",
-        body: "Agentes de vendas com IA que atendem clientes 24/7, qualificam leads e passam a conversa para a equipe, conectados ao CRM e às ferramentas que cada negócio já usa.",
-        tone: "mint",
       },
     ],
   },
@@ -182,7 +211,7 @@ export const pt: Dictionary = {
     location: "TERESINA, BRASIL · REMOTO PARA O MUNDO TODO",
     stats: [
       { value: "3", label: "sites de clientes no ar" },
-      { value: "24/7", label: "agentes de IA em produção" },
+      { value: "+30", label: "clientes ativos na FlowIA" },
       { value: "2019", label: "atendendo clientes desde então" },
     ],
     notes: [
@@ -227,7 +256,7 @@ export const pt: Dictionary = {
         track: "dev",
         current: true,
         title: "Engenheira de Software · FlowIA",
-        body: "Agentes de vendas com IA que atendem clientes 24/7, configuração de CRM e integrações entre sistemas para empresas clientes.",
+        body: "Converso com os clientes, crio os agentes de IA, conecto ao CRM e às ferramentas que eles já usam e testo tudo antes de ir ao ar.",
         chips: ["Agentes de IA", "Integrações", "CRM", "Python"],
       },
       {

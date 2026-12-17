@@ -63,7 +63,7 @@ describe("dictionaries", () => {
       "2023 → 2027",
       "2019 → NOW",
     ]);
-    expect(en.about.stats.map((stat) => stat.value)).toEqual(["3", "24/7", "2019"]);
+    expect(en.about.stats.map((stat) => stat.value)).toEqual(["3", "30+", "2019"]);
   });
 
   it("does not date software work from 2019, when the video work started", () => {
@@ -71,6 +71,14 @@ describe("dictionaries", () => {
     expect(pt.hero.strip[2]).toBe("ATENDENDO CLIENTES DESDE 2019");
     expect(en.about.paragraphs[0]).toContain("I started behind the camera in 2019");
     expect(pt.about.paragraphs[0]).toContain("Comecei atrás da câmera em 2019");
+  });
+
+  it("credits the 30+ clients to FlowIA everywhere", () => {
+    for (const { hero, about, work } of [en, pt]) {
+      expect(hero.strip[1]).toMatch(/30.* FLOWIA$/);
+      expect(about.stats[1].value).toBe(work.flowia.stat.value);
+      expect(about.stats[1].label).toMatch(/FlowIA$/);
+    }
   });
 
   it("numbers the visible section labels in order", () => {

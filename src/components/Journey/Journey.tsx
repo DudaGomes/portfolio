@@ -23,7 +23,8 @@ export function Journey({ dict }: { dict: Dictionary["journey"] }) {
           <li key={title} data-track={track} data-current={current}>
             <div className={styles.when}>{when}</div>
             <h3>{title}</h3>
-            <div className={styles.trackName}>{dict.legend[track]}</div>
+            {/* for screen readers: the dot says it in color */}
+            <div className="visually-hidden">{dict.legend[track]}</div>
             <p>{body}</p>
             <ul className={styles.chips}>
               {chips.map((chip) => (

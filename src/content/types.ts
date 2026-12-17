@@ -27,6 +27,25 @@ export type Dictionary = {
   };
   work: {
     heading: string;
+    flowia: {
+      label: string;
+      title: string;
+      body: string;
+      steps: { name: string; desc: string }[];
+      stat: { value: string; label: string };
+      visit: string;
+      demo: {
+        name: string;
+        tag: string;
+        note: string;
+        customer: string;
+        agent: string;
+        /** `done` is what the agent did in the CRM while it answered. */
+        turns: { from: "customer" | "agent"; text: string; done: string[] }[];
+        stages: [string, string, string];
+        card: string;
+      };
+    };
     resultLabel: string;
     visit: string;
     scrollHint: string;
@@ -42,7 +61,7 @@ export type Dictionary = {
       tags: string[];
       shotAlt: string;
     }[];
-    soon: { label: string; title: string; body: string; tone: "coral" | "mint" }[];
+    soon: { label: string; title: string; body: string }[];
   };
   skills: {
     label: string;

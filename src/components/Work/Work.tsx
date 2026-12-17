@@ -1,3 +1,4 @@
+import { Flowia } from "@/components/Flowia/Flowia";
 import { ProjectShowcase } from "@/components/ProjectShowcase/ProjectShowcase";
 import shots from "@/content/shots.json";
 import { PROJECT_LINKS } from "@/content/site";
@@ -10,8 +11,10 @@ export function Work({ dict }: { dict: Dictionary["work"] }) {
   const { resultLabel, visit, scrollHint } = dict;
   return (
     <section id="work" className={styles.work}>
-      {/* for screen readers: the projects open the section on their own */}
-      <h2 className={styles.heading}>{dict.heading}</h2>
+      {/* for screen readers: the section opens with the work itself */}
+      <h2 className="visually-hidden">{dict.heading}</h2>
+
+      <Flowia dict={dict.flowia} />
 
       {dict.projects.map((project, index) => (
         <ProjectShowcase
@@ -25,11 +28,9 @@ export function Work({ dict }: { dict: Dictionary["work"] }) {
       ))}
 
       <div className={styles.soon}>
-        {dict.soon.map(({ label, title, body, tone }) => (
+        {dict.soon.map(({ label, title, body }) => (
           <div key={title} className={styles.card}>
-            <div className={styles.cardLabel} data-tone={tone}>
-              {label}
-            </div>
+            <div className={styles.cardLabel}>{label}</div>
             <h3>{title}</h3>
             <p>{body}</p>
           </div>

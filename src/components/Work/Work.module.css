@@ -4,19 +4,8 @@
   padding: 0 40px;
 }
 
-/* hidden on screen, read by screen readers */
-.heading {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .soon {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 24px;
   padding: 90px 0 140px;
 }
@@ -31,14 +20,7 @@
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   letter-spacing: 0.1em;
-}
-
-.cardLabel[data-tone="coral"] {
   color: var(--coral);
-}
-
-.cardLabel[data-tone="mint"] {
-  color: var(--mint);
 }
 
 .card h3 {
@@ -50,12 +32,6 @@
   color: var(--muted);
   font-size: 15px;
   line-height: 1.55;
-}
-
-@media (max-width: 900px) {
-  .soon {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* line the content up with the logo */

@@ -1,0 +1,295 @@
+.flowia {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+  padding: 72px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* long words must not widen the columns */
+.flowia > div {
+  min-width: 0;
+}
+
+.label {
+  color: var(--coral);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  margin: 12px 0 20px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(38px, 4.2vw, 62px);
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.body {
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.steps {
+  display: grid;
+  gap: 20px 28px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+.steps li {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.steps b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.steps p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.stat {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat b {
+  color: var(--mint);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.visit {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--coral);
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.demo {
+  width: 100%;
+  max-width: 560px;
+}
+
+.window {
+  overflow: hidden;
+  border: 1px solid rgba(239, 231, 218, 0.14);
+  border-radius: 16px;
+  background: #0f1530;
+  box-shadow: 0 30px 80px rgba(5, 9, 25, 0.55);
+}
+
+.bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(239, 231, 218, 0.08);
+  background: #141b38;
+  font-size: 14px;
+}
+
+.bar i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.bar b {
+  font-weight: 600;
+}
+
+.bar span {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: right;
+}
+
+.chat {
+  display: grid;
+  gap: 14px;
+  padding: 22px 18px;
+  list-style: none;
+}
+
+.chat > li {
+  justify-self: start;
+  max-width: 84%;
+}
+
+.chat > li[data-from="agent"] {
+  justify-self: end;
+}
+
+.chat p {
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: #222c50;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.chat > li[data-from="agent"] p {
+  margin-left: auto;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--mint);
+  color: #10182f;
+}
+
+.done {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  justify-content: flex-end;
+  margin-top: 8px;
+  list-style: none;
+}
+
+.done li {
+  color: var(--mint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.done li::before {
+  content: "✓ " / "";
+}
+
+.funnel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 14px 18px 18px;
+  border-top: 1px solid rgba(239, 231, 218, 0.08);
+}
+
+.funnel span {
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* the deal ends in the last stage */
+.funnel b {
+  grid-column: 3;
+  padding: 8px 10px;
+  border-left: 3px solid var(--coral);
+  border-radius: 6px;
+  background: rgba(255, 122, 89, 0.14);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.note {
+  width: fit-content;
+  margin: 16px 0 0 auto;
+  transform: rotate(-2deg);
+  color: var(--coral);
+  font-family: var(--font-hand), cursive;
+  font-size: 19px;
+}
+
+@media (min-width: 560px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 901px) {
+  .flowia {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 64px;
+    padding: 96px 0 110px;
+  }
+
+  .demo {
+    justify-self: end;
+  }
+}
+
+/* plays once: PlayOnView sets the attribute. On paper the conversation is complete. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .demo[data-play="waiting"] :is(.chat > li, .note) {
+    opacity: 0;
+  }
+
+  .demo[data-play="waiting"] .funnel b {
+    transform: translateX(calc(-200% - 16px));
+  }
+
+  .demo[data-play="running"] .chat > li {
+    animation: appear 0.45s calc(0.3s + var(--step) * 1.1s) ease-out backwards;
+  }
+
+  .demo[data-play="running"] .note {
+    animation: fade 0.45s 5s ease-out backwards;
+  }
+
+  .demo[data-play="running"] .funnel b {
+    animation: advance 3.9s 0.3s ease-in-out backwards;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* new until the agent answers, booked when it confirms */
+@keyframes advance {
+  0%,
+  28% {
+    transform: translateX(calc(-200% - 16px));
+  }
+
+  42%,
+  85% {
+    transform: translateX(calc(-100% - 8px));
+  }
+
+  100% {
+    transform: none;
+  }
+}

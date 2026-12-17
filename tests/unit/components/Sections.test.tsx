@@ -84,7 +84,7 @@ describe("About", () => {
     render(<About dict={dict} />);
     const stats = within(screen.getAllByRole("list")[0]).getAllByRole("listitem");
     expect(stats).toHaveLength(3);
-    ["3", "24/7", "2019"].forEach((value, index) => {
+    ["3", "30+", "2019"].forEach((value, index) => {
       expect(within(stats[index]).getByText(value)).toBeInTheDocument();
       expect(within(stats[index]).getByText(dict.stats[index].label)).toBeInTheDocument();
     });

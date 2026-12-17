@@ -33,13 +33,49 @@ export const en: Dictionary = {
     ctaContact: "Say hi →",
     strip: [
       "3 CLIENT SITES LIVE",
-      "AI AGENTS RUNNING 24/7",
+      "30+ ACTIVE CLIENTS AT FLOWIA",
       "WORKING WITH CLIENTS SINCE 2019",
     ],
     videoAlt: "Animated illustration of me at my desk, writing, reading and coding.",
   },
   work: {
     heading: "Selected work",
+    flowia: {
+      label: "AT FLOWIA — MAR 2026 → NOW",
+      title: "I build AI agents for businesses buried in messages.",
+      body: "FlowIA is a platform that brings AI agents and a CRM together, with scheduling, ad management and open integrations. Companies come to us when messages pile up faster than their team can answer.",
+      steps: [
+        { name: "Talk to the client", desc: "How they sell, and where conversations get stuck." },
+        { name: "Build the agent", desc: "What it says, what it solves and when it hands off to a person." },
+        { name: "Connect it", desc: "CRM, calendar and the tools the business already uses." },
+        { name: "Test it", desc: "Simulated conversations before it talks to customers." },
+      ],
+      stat: { value: "30+", label: "active clients on the platform" },
+      visit: "See FlowIA ↗",
+      demo: {
+        name: "AI agent",
+        tag: "EXAMPLE CONVERSATION",
+        note: "↳ it's 10:47 pm and the team is asleep",
+        customer: "Customer",
+        agent: "Agent",
+        turns: [
+          { from: "customer", text: "Hi! Can I still book a dental cleaning this week?", done: [] },
+          {
+            from: "agent",
+            text: "Hi, Ana! Yes, I have Thursday at 10:00 or Friday at 3:30. Which one works for you?",
+            done: ["lead created", "calendar checked"],
+          },
+          { from: "customer", text: "Thursday!", done: [] },
+          {
+            from: "agent",
+            text: "Done! Thursday at 10:00 is yours. See you then.",
+            done: ["visit booked", "team notified"],
+          },
+        ],
+        stages: ["NEW", "TALKING", "BOOKED"],
+        card: "Ana · cleaning",
+      },
+    },
     resultLabel: "the result →",
     visit: "Visit site ↗",
     scrollHint: "↓ the page scrolls as you scroll",
@@ -95,13 +131,6 @@ export const en: Dictionary = {
         label: "IN PROGRESS",
         title: "UniVendas",
         body: "A web and mobile sales app I'm rebuilding from the ground up. It lands here soon.",
-        tone: "coral",
-      },
-      {
-        label: "AT WORK",
-        title: "AI agents at FlowIA",
-        body: "AI sales agents that answer customers 24/7, qualify leads and hand off to the team, connected to the CRM and tools each business already uses.",
-        tone: "mint",
       },
     ],
   },
@@ -182,7 +211,7 @@ export const en: Dictionary = {
     location: "TERESINA, BRAZIL · REMOTE WORLDWIDE",
     stats: [
       { value: "3", label: "client sites live" },
-      { value: "24/7", label: "AI agents in production" },
+      { value: "30+", label: "active clients at FlowIA" },
       { value: "2019", label: "working with clients since" },
     ],
     notes: [
@@ -227,7 +256,7 @@ export const en: Dictionary = {
         track: "dev",
         current: true,
         title: "Software Engineer · FlowIA",
-        body: "AI sales agents that answer customers 24/7, CRM setup and integrations between systems for client companies.",
+        body: "I talk to clients, build their AI agents, connect them to the CRM and the tools they already use, and test everything before it goes live.",
         chips: ["AI agents", "Integrations", "CRM", "Python"],
       },
       {
