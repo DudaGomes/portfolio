@@ -1,9 +1,8 @@
-/* bigger than its column and bleeding to the right */
+/* the video is cropped tight around the drawing, so it fits its column */
 .art {
   position: relative;
-  width: 115%;
-  max-width: 760px;
-  margin-right: -8%;
+  width: 100%;
+  max-width: 640px;
   justify-self: end;
 }
 

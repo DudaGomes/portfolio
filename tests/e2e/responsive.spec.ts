@@ -14,11 +14,10 @@ async function open(page: Page, path: string, width: number) {
  */
 function cutOff(page: Page, width: number) {
   return page.evaluate((width) => {
-    // the hero art bleeds on purpose, and the other two clip their own content
-    const heroArt = document.querySelector('img[src*="poster"]')?.parentElement;
+    // these clip their own content
     const rotatingWord = document.querySelector("[data-rot-sizer]")?.parentElement;
     const screens = [...document.querySelectorAll("#work article img")].map((i) => i.parentElement);
-    const excluded = [heroArt, rotatingWord, ...screens];
+    const excluded = [rotatingWord, ...screens];
     const included = (node: Node) => !excluded.some((box) => box?.contains(node));
 
     const found: string[] = [];
