@@ -104,7 +104,7 @@ export const pt: Dictionary = {
           "Um escritório de direito tributário e imobiliário que precisava de autoridade na internet e de um jeito de publicar conteúdo sem chamar um desenvolvedor.",
         builtLabel: "O QUE EU FIZ",
         built:
-          "Um site institucional com áreas de atuação, perguntas frequentes e uma seção de artigos que a própria advogada administra, além de captação de leads pelo WhatsApp e pelos canais de contato.",
+          "Um site institucional com áreas de atuação, perguntas frequentes e uma seção de artigos que a própria advogada administra, além de captação de leads pelo WhatsApp e pelo formulário de contato.",
         result:
           "Agora ela mesma publica seus posts e artigos e ganha visibilidade a cada novo conteúdo.",
         tags: ["Next.js", "Vercel", "CMS", "SEO"],

@@ -59,7 +59,7 @@ After the first deploy, check that the canonical link and `og:image` in the page
 
 ## Publishing Portuguese
 
-The site ships English only. After reviewing `src/content/pt.ts`, set `NEXT_PUBLIC_PT_PUBLISHED=true` in Vercel and redeploy.
+Portuguese is served at `/pt` when `NEXT_PUBLIC_PT_PUBLISHED=true` is set in Vercel. The value is read at build time, so redeploy after changing it. Without it the site is English only.
 
 ## Contact
 
