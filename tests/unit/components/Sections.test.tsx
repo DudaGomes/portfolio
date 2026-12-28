@@ -18,7 +18,7 @@ describe("Skills", () => {
     expect(screen.getByText(dict.label)).toBeInTheDocument();
     expect(screen.getByText(dict.intro)).toBeInTheDocument();
     expect(headings()).toEqual([
-      { level: "H2", text: "Beyond code.I build what the market buys." },
+      { level: "H2", text: "Engineering, productand market sense." },
       { level: "H3", text: "PRODUCT & STRATEGY" },
       { level: "H3", text: "ENGINEERING" },
       { level: "H3", text: "CREATIVE & MARKETING" },
@@ -38,7 +38,7 @@ describe("Skills", () => {
       expect(within(items[index]).getByText(name)).toBeInTheDocument();
       expect(within(items[index]).getByText(desc)).toBeInTheDocument();
     });
-    expect(main.getByText("↳ the part most devs skip")).toBeInTheDocument();
+    expect(main.getByText("↳ marketing helps me here every day")).toBeInTheDocument();
   });
 
   it("has a card with chips for each of the other two areas", () => {
@@ -62,7 +62,7 @@ describe("About", () => {
     expect(container.querySelector("section#about")).toBeInTheDocument();
     expect(screen.getByText(dict.label)).toBeInTheDocument();
     expect(headings()).toEqual([
-      { level: "H2", text: "I came from marketing.Now I write the code." },
+      { level: "H2", text: "I bring marketingand code together." },
     ]);
     for (const paragraph of dict.paragraphs) {
       expect(screen.getByText(paragraph)).toBeInTheDocument();
@@ -118,7 +118,7 @@ describe("Journey", () => {
     expect(container.querySelector("section#journey")).toBeInTheDocument();
     expect(screen.getByText(dict.label)).toBeInTheDocument();
     expect(headings()).toEqual([
-      { level: "H2", text: "Two careers,one way of working." },
+      { level: "H2", text: "My path throughtech and marketing." },
       ...dict.items.map(({ title }) => ({ level: "H3", text: title })),
     ]);
   });

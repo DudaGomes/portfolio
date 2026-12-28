@@ -5,10 +5,10 @@ const creativeBody =
 
 export const en: Dictionary = {
   meta: {
-    title: "Duda Gomes — Software Engineer",
+    title: "Duda Gomes | Software Engineer",
     description:
       "Sites, apps and AI agents that sell. Software engineer with a product and marketing mindset, based in Brazil, working remotely.",
-    creativeTitle: "Videos & content — Duda Gomes",
+    creativeTitle: "Videos & content | Duda Gomes",
     creativeDescription: creativeBody,
   },
   nav: {
@@ -22,13 +22,13 @@ export const en: Dictionary = {
     sections: "Sections",
   },
   hero: {
-    eyebrow: "SOFTWARE ENGINEER — BRAZIL",
+    eyebrow: "SOFTWARE ENGINEER · BRAZIL",
     lead: "I build",
     words: ["products", "websites", "apps", "AI agents", "stores"],
     tail: "that sell.",
     ariaLabel: "I build products, websites, apps, AI agents and stores that sell.",
     note: "↳ and the videos that sell them!",
-    sub: "Sites, apps and AI agents for real businesses. Python, Django and Next.js, with a product and marketing mindset.",
+    sub: "Sites, apps and AI agents for businesses. Python, Django and Next.js, with a product and marketing mindset.",
     ctaWork: "See the work ↓",
     ctaContact: "Say hi →",
     strip: [
@@ -41,9 +41,9 @@ export const en: Dictionary = {
   work: {
     heading: "Selected work",
     flowia: {
-      label: "AT FLOWIA — MAR 2026 → NOW",
+      label: "AI ENGINEER AT FLOWIA · MAR 2026 → NOW",
       title: "I build AI agents for businesses buried in messages.",
-      body: "FlowIA is a platform that brings AI agents and a CRM together, with scheduling, ad management and open integrations. Companies come to us when messages pile up faster than their team can answer.",
+      body: "FlowIA is a platform that brings AI agents and a CRM together, with scheduling, ad management and open integrations. We bring companies solutions that clear the bottlenecks in how they manage sales, clients and messages.",
       steps: [
         { name: "Talk to the client", desc: "How they sell, and where conversations get stuck." },
         { name: "Build the agent", desc: "What it says, what it solves and when it hands off to a person." },
@@ -91,7 +91,7 @@ export const en: Dictionary = {
         built:
           "A full product catalog with categories, a shopping bag that sends the order straight to WhatsApp, a product database the team updates on their own, and an AI agent on WhatsApp that answers customers and closes the sale.",
         result:
-          "They now serve customers who find them on Google, not just people walking by the store.",
+          "They now also serve customers who find them on Google.",
         tags: ["Supabase", "AI agent", "WhatsApp", "SEO"],
         shotAlt: "Loja Viana website",
       },
@@ -135,10 +135,10 @@ export const en: Dictionary = {
     ],
   },
   skills: {
-    label: "(01) — SKILLS",
-    title: ["Beyond code.", "I build what the market buys."],
+    label: "(01) SKILLS",
+    title: ["Engineering, product", "and market sense."],
     intro:
-      "Writing code is half the job. The other half is knowing what to build, why someone would pay for it and how it reaches them.",
+      "Before writing code, I work out what is worth building, who would pay for it and how to reach them.",
     main: {
       heading: "PRODUCT & STRATEGY",
       items: [
@@ -148,11 +148,11 @@ export const en: Dictionary = {
         },
         {
           name: "Market-driven development",
-          desc: "Starting from the customer and the business model, not from the tech.",
+          desc: "Starting from the customer and the business model, then choosing the tech.",
         },
         {
           name: "Value proposition",
-          desc: "Turning what the product does into why someone pays for it.",
+          desc: "Making it clear what the product solves and why it is worth paying for.",
         },
         {
           name: "Sales & conversion",
@@ -163,7 +163,7 @@ export const en: Dictionary = {
           desc: "MVP scoping, priorities and roadmap: ship what brings results first.",
         },
       ],
-      note: "↳ the part most devs skip",
+      note: "↳ marketing helps me here every day",
     },
     cards: [
       {
@@ -176,7 +176,7 @@ export const en: Dictionary = {
           "React",
           "Supabase",
           "PostgreSQL",
-          "Vercel",
+          "Docker",
           "AI agents",
           "API integrations",
           "CRM",
@@ -200,11 +200,11 @@ export const en: Dictionary = {
     ],
   },
   about: {
-    label: "(02) — ABOUT",
-    title: ["I came from marketing.", "Now I write the code."],
+    label: "(02) ABOUT",
+    title: ["I bring marketing", "and code together."],
     paragraphs: [
-      "I'm a software engineer, Computer Science student at UFPI and undergraduate researcher (PIBIC/CNPq). I started behind the camera in 2019, filming and editing for events, construction sites and stores, and later for luxury architecture and furniture brands like Florense, Liliacasa and Uniflex.",
-      "That's why I build differently. I don't stop at \"it works\". I ask whether it brings customers, whether it sells, whether the client can run it without me. Today I build AI agents and system integrations at FlowIA and ship websites and apps for small businesses.",
+      "I'm an AI engineer at FlowIA, a Computer Science student at UFPI and an undergraduate researcher (PIBIC/CNPq). I started behind the camera in 2019, filming and editing for events, construction sites and stores, and later for luxury architecture and furniture brands like Florense, Liliacasa and Uniflex.",
+      "When I build a product, I think about how it works, what makes it appealing and how it fits the market to bring value and conversions. Today I work on system integrations and on AI agents that improve how companies handle customer service. I'm always looking to meet people in the field, keep studying and get involved in new projects.",
     ],
     photoAlt: "Presenting my research at SIUFPI 2026",
     photoTag: "↑ presenting my research at SIUFPI 2026",
@@ -247,15 +247,15 @@ export const en: Dictionary = {
     ],
   },
   journey: {
-    label: "(03) — JOURNEY",
-    title: ["Two careers,", "one way of working."],
+    label: "(03) JOURNEY",
+    title: ["My path through", "tech and marketing."],
     legend: { dev: "Engineering", cre: "Creative & marketing", edu: "Education" },
     items: [
       {
         when: "MAR 2026 → NOW",
         track: "dev",
         current: true,
-        title: "Software Engineer · FlowIA",
+        title: "AI Engineer · FlowIA",
         body: "I talk to clients, build their AI agents, connect them to the CRM and the tools they already use, and test everything before it goes live.",
         chips: ["AI agents", "Integrations", "CRM", "Python"],
       },
@@ -297,7 +297,7 @@ export const en: Dictionary = {
     ],
   },
   contact: {
-    title: ["Got a project in mind?", "Let's make it happen."],
+    title: ["Got a project in mind?", "Let's talk."],
     sub: "Open to freelance projects, remote roles and partnerships. Send me a message and I'll get back to you.",
     send: "Send email",
     copy: "Copy email",

@@ -45,9 +45,9 @@ describe("dictionaries", () => {
     }
   });
 
-  it("no em dash in hero.sub", () => {
-    expect(en.hero.sub).not.toContain("—");
-    expect(pt.hero.sub).not.toContain("—");
+  it("no dashes anywhere in the copy", () => {
+    expect(JSON.stringify(en)).not.toMatch(/[—–]/);
+    expect(JSON.stringify(pt)).not.toMatch(/[—–]/);
   });
 
   it("exact facts", () => {

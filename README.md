@@ -1,4 +1,4 @@
-# Duda Gomes — Portfolio
+# Duda Gomes | Portfolio
 
 Personal portfolio of **Duda Gomes**, software engineer with a product and marketing background.
 Sites, apps and AI agents for real businesses.

@@ -12,7 +12,7 @@ describe("Contact", () => {
     const { container } = render(<Contact dict={en.contact} locale="en" />);
     expect(container.querySelector("section#contact")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "Got a project in mind?Let's make it happen.",
+      "Got a project in mind?Let's talk.",
     );
     expect(screen.getByText(en.contact.sub)).toBeInTheDocument();
     expect(container.querySelector("#contact-email")).toHaveTextContent(
