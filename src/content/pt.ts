@@ -201,7 +201,7 @@ export const pt: Dictionary = {
   },
   about: {
     label: "(02) SOBRE",
-    title: ["Eu uno o marketing", "com o código."],
+    title: ["Unindo o marketing", "com o código."],
     paragraphs: [
       "Sou engenheira de IA na FlowIA, estudante de Ciência da Computação na UFPI e pesquisadora de iniciação científica (PIBIC/CNPq). Comecei atrás da câmera em 2019, filmando e editando para eventos, obras e lojas e, mais tarde, para marcas de luxo de arquitetura e móveis como Florense, Liliacasa e Uniflex.",
       "Quando construo um produto, penso em como ele funciona, no que o torna atrativo e em como ele entra no mercado para gerar valor e conversão. Hoje trabalho com integrações de sistemas e com agentes de IA que melhoram o fluxo de atendimento das empresas. Estou sempre em busca de networking, estudo e novos projetos para me envolver.",

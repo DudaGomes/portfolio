@@ -62,7 +62,7 @@ describe("About", () => {
     expect(container.querySelector("section#about")).toBeInTheDocument();
     expect(screen.getByText(dict.label)).toBeInTheDocument();
     expect(headings()).toEqual([
-      { level: "H2", text: "I bring marketingand code together." },
+      { level: "H2", text: "Bringing marketingand code together." },
     ]);
     for (const paragraph of dict.paragraphs) {
       expect(screen.getByText(paragraph)).toBeInTheDocument();
