@@ -201,7 +201,7 @@ export const en: Dictionary = {
   },
   about: {
     label: "(02) ABOUT",
-    title: ["Bringing marketing", "and code together."],
+    title: ["Combining marketing", "with code."],
     paragraphs: [
       "I'm an AI engineer at FlowIA, a Computer Science student at UFPI and an undergraduate researcher (PIBIC/CNPq). I started behind the camera in 2019, filming and editing for events, construction sites and stores, and later for luxury architecture and furniture brands like Florense, Liliacasa and Uniflex.",
       "When I build a product, I think about how it works, what makes it appealing and how it fits the market to bring value and conversions. Today I work on system integrations and on AI agents that improve how companies handle customer service. I'm always looking to meet people in the field, keep studying and get involved in new projects.",
